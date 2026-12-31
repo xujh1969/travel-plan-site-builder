@@ -64,6 +64,16 @@ python scripts/check_feature_parity.py <站点目录> --map amap --transport pub
 - 检查项包括：21 条路由标记、底部 5 Tab / 顶部 12 导航入口、摄影四件套（出片时间表/技巧手册/拍照姿势/可颂）关键词与结构、天气与穿衣指数、地图按天/自定义选择面板/自动聚焦、景点深度字段关键词、预算切换/清单本地保存/收藏搜索、住宿/团队/美食/锦囊/更多 14 入口、无原生 `<select>` 作为地图选择器、无 TODO 占位。
 - 结果有 FAIL 必须修复后重跑；WARN 至少人工确认（如页内锚点用了 `href="#..."`）。
 
+### 4.1 图片真实性与数量检查（必须跑）
+
+```bash
+python scripts/check_images.py <站点目录> [--strict]
+```
+
+- 需要站点存在 `assets/image_sources.json`（格式见 `image-sourcing.md`）：每张图记录 file/kind/used_for/source_type/source_url/source_site/title/search_query/ai_generated:false。
+- 检查：无 `ai_generated:true`、无占位/假链接、页面引用图都有 manifest 记录、图片总数 ≥ `max(30, 2×spot_count+12)`、每个 `spot:<id>` 至少 2 张不同文件、跨景点不复用、无重复字节、姿势雪碧图 ≥ `ceil(pose_count/9)`、文件数 ≤99。
+- 同时人工抽查：每张图确实来自真实摄影（非 AI/插画/无关图）；每景点至少 2 张不同真实图片且图注如实；有水印/大字已裁切或换图。**FAIL 必须补图或修正 manifest 后重跑。**
+
 ## 5. 无头 Chrome 实测（必须做）
 
 - 起本地静态服务器（Node `http.createServer`）指向站点目录。
@@ -117,6 +127,7 @@ python scripts/check_feature_parity.py <站点目录> --map amap --transport pub
 - [ ] `index.html` 由 `assemble.py` 最新生成，字节数已记录。
 - [ ] `node test.js` 全部 20 路由视图通过，`missing:` 为空，`poses` 数量 40—50。
 - [ ] `check_feature_parity.py --map amap|fallback --transport ...` 无 FAIL。
+- [ ] `check_images.py` 无 FAIL：真实来源 manifest 完整、无 AI 标记、每景点 ≥2 张不同图、总图量达标、无重复、姿势雪碧图达标；人工抽查无 AI/占位图。
 - [ ] 无头 Chrome 手机 + 桌面：底部 5 Tab、全部内链、21 条路由无异常、404 为空；地图按天底部抽屉/自动聚焦、摄影四件套、天气趋势、预算/清单/收藏交互通过，关键截图人工看过。
 - [ ] `verify_site.py`：文件数 ≤95（硬上限 99）、总大小 <50 MiB、无孤立/缺失文件。
 - [ ] zip 已按根目录结构重打。

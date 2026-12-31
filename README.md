@@ -17,7 +17,8 @@
 - **逐段路程细节**：精准导航目的地（停车场/游客中心/观景台/高铁站/航站楼/出口/打车点）、休息与补给点、搜索词复制、高德打开；每天页内也嵌入当日导航与休息点。
 - **摄影四件套**：出片时间表、摄影技巧手册（日出/晚霞/云海/蓝调/银河/星轨/倒影/人像/长焦/手机）、40—50 个**真实摄影分享实拍**的拍照姿势（单人/双人/三人/多人，可拼雪碧图，不用 AI 生成图）、可颂找机位（搜索词复制 + 无公开深链说明）。
 - **更多页 14 项子功能**：出片、摄影、姿势、可颂、预算、清单、住宿、团队、美食、锦囊、景点全库、地图、天气、导航，另有 3 张说明卡。
-- **质量校验**：功能完整度检查脚本 `check_feature_parity.py`、资源/文件数/体积检查 `verify_site.py`、本地桩测试、无头 Chrome 手机/桌面实测、打包与线上校验流程。
+- **真实图片来源与反偷懒**：全站内容图片只能用真实摄影/真实来源，**禁止 AI 绘图、占位图、热链、同图复用**；每个景点至少 2 次不同角度搜索、下载至少 2 张不同实拍图（重点景点 3—4 张），全站本地真实图 ≥ `max(30, 2×景点数+12)`，并在 `assets/image_sources.json` 逐张登记来源、搜索词与 `ai_generated:false`，由 `check_images.py` 自动验收。
+- **质量校验**：功能完整度检查脚本 `check_feature_parity.py`、图片真实性与数量检查 `check_images.py`、资源/文件数/体积检查 `verify_site.py`、本地桩测试、无头 Chrome 手机/桌面实测、打包与线上校验流程。
 
 ## 目录结构
 
@@ -31,11 +32,13 @@ travel-plan-site-builder/
 │   ├── data-model.md              # 数据字段规范与内容深度标准（含天气/地图/交通）
 │   ├── design-system.md           # 视觉 tokens、组件、响应式与交互（含自定义选择抽屉）
 │   ├── photography-guide.md       # 摄影四件套、真实姿势取图与雪碧图、可颂边界
-│   └── build-test-deploy.md       # 坐标投影、测试、功能检查、文件限制、打包与发布
+│   ├── image-sourcing.md          # 真实图片采集与反偷懒硬规则：配额、搜索流程、来源清单
+│   └── build-test-deploy.md       # 坐标投影、测试、功能与图片检查、文件限制、打包与发布
 ├── scripts/
 │   ├── pack_pose_sprites.py       # 把多张参考图裁成 3:4 并拼成雪碧图
 │   ├── verify_site.py             # 检查资源缺失、文件数、体积与孤立文件
-│   └── check_feature_parity.py    # 按功能基线检查站点是否漏页/漏模块
+│   ├── check_feature_parity.py    # 按功能基线检查站点是否漏页/漏模块
+│   └── check_images.py            # 检查图片来源清单、AI 图标记、每景点图量、去重与雪碧图
 └── assets/
     └── starter/index.html         # 覆盖 21 条路由的响应式单文件脚手架
 ```
@@ -74,6 +77,9 @@ python scripts/verify_site.py ./site
 # 检查功能完整度（地图模式 + 交通方式）
 python scripts/check_feature_parity.py ./site --map amap --transport selfdrive
 python scripts/check_feature_parity.py ./site --map fallback --transport public
+
+# 检查图片真实来源与数量（反 AI 绘图/反少量图凑数）
+python scripts/check_images.py ./site
 ```
 
 `pack_pose_sprites.py` 支持 `--config items.json` 精确控制每张图的 `mode`（`crop` / `blur`）、`focus`、`trim`，输出 `pose_cells.json` 与 `pose_sprite.css`。
@@ -88,6 +94,6 @@ python scripts/check_feature_parity.py ./site --map fallback --transport public
 ## 说明
 
 - 门票、开放时间、预约规则等有时效性，生成内容会提示“以景区当日公告为准”。
-- 站点图片均本地化到 `assets/`，图片来源说明随站点提供；拍照姿势只采用公开真实摄影分享，不使用 AI 生成图。
+- 站点图片均本地化到 `assets/`，**全部为真实摄影/真实来源，不使用 AI 绘图或占位图**；逐张登记在 `assets/image_sources.json`，图片来源说明随站点提供。
 - 高德 Key/安全密钥会出现在纯前端代码中，域名白名单只能降低滥用风险；Skill 中已写明该限制。
 - 发布（如 traesite.cn / TRAE）前会先本地验收，发布后校验线上版本再确认成功。
