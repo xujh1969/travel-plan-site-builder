@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6EFE1">
-<title>旅行路书（示例骨架）</title>
+<title>旅行路书（路由骨架）</title>
 <style>
 :root{
   --paper:#F6EFE1;--paper-2:#FCF8EF;--paper-3:#EFE5D2;--ink:#241E18;--ink-2:#5B5046;--ink-3:#8B7F72;
   --line:rgba(36,30,24,.11);--line-2:rgba(36,30,24,.2);--terra:#B1462A;--terra-soft:#F3DACF;
   --amber:#C2841F;--amber-soft:#F6E3BF;--tea:#2C5C49;--tea-soft:#D5E5DB;--lake:#2D5F7C;--lake-soft:#D5E3EC;
   --card:#FFFDF8;--radius:20px;--radius-s:14px;--shadow:0 1px 2px rgba(50,35,20,.05),0 10px 30px -12px rgba(50,35,20,.16);
+  --shadow-s:0 1px 2px rgba(50,35,20,.06),0 4px 14px -8px rgba(50,35,20,.14);
   --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--tab-h:64px;--top-h:56px;
 }
-@media (prefers-color-scheme:dark){:root{--paper:#17130F;--paper-2:#201A15;--paper-3:#2A231C;--ink:#F1E8DB;--ink-2:#C3B6A6;--ink-3:#94887A;--line:rgba(255,240,220,.12);--terra:#E07450;--terra-soft:#3A2218;--amber:#E0A84A;--amber-soft:#3A2C15;--tea:#78B497;--tea-soft:#1B2E25;--lake:#7FB2CE;--lake-soft:#162833;--card:#221C16;}}
+@media (prefers-color-scheme:dark){:root{--paper:#17130F;--paper-2:#201A15;--paper-3:#2A231C;--ink:#F1E8DB;--ink-2:#C3B6A6;--ink-3:#94887A;--line:rgba(255,240,220,.12);--line-2:rgba(255,240,220,.22);--terra:#E07450;--terra-soft:#3A2218;--amber:#E0A84A;--amber-soft:#3A2C15;--tea:#78B497;--tea-soft:#1B2E25;--lake:#7FB2CE;--lake-soft:#162833;--card:#221C16;}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.72;font-size:15.5px;
-  background-image:radial-gradient(1200px 500px at 85% -10%,rgba(194,132,31,.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(177,70,42,.07),transparent 60%);background-attachment:fixed;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.72;font-size:15.5px;background-image:radial-gradient(1200px 500px at 85% -10%,rgba(194,132,31,.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(177,70,42,.07),transparent 60%);background-attachment:fixed;overflow-x:hidden}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4,p{margin:0}ul{padding-left:1.2em;margin:8px 0}
 .serif{font-family:var(--serif)}.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 .page{padding-top:calc(var(--top-h) + 10px);padding-bottom:calc(var(--tab-h) + 44px + env(safe-area-inset-bottom));min-height:100vh;animation:pi .35s ease both}
 @keyframes pi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -28,8 +28,9 @@ h1,h2,h3,h4,p{margin:0}
 .topbar .wrap{display:flex;align-items:center;gap:12px;width:100%}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--terra),var(--amber));display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:900;flex:none}
 .brand b{font-family:var(--serif);font-size:16px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav{display:none;gap:4px;margin-left:14px}.topnav a{padding:7px 11px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--ink-2)}.topnav a.on{background:var(--ink);color:var(--paper)}
+.topnav{display:none;gap:2px;margin-left:10px;flex-wrap:nowrap}.topnav a{padding:6px 9px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap}.topnav a.on{background:var(--ink);color:var(--paper)}
 .topmeta{margin-left:auto;display:flex;gap:8px;align-items:center}.pill{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--amber-soft);color:#8a5a12;font-weight:700;white-space:nowrap}
+.icon-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);flex:none}.icon-btn svg{width:17px;height:17px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;background:color-mix(in srgb,var(--paper-2) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:var(--tab-h);font-size:11.5px;color:var(--ink-3);font-weight:600;gap:1px}
 .tabbar a i{font-style:normal;font-size:19px;line-height:1}.tabbar a.on{color:var(--terra)}
@@ -39,8 +40,8 @@ h1,h2,h3,h4,p{margin:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .note-card{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--terra);border-radius:var(--radius-s);padding:14px 16px;margin:12px 0;font-size:14px;color:var(--ink-2)}
 .note-card b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:3px}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--paper-3);color:var(--ink-2)}
-.chip.terra{background:var(--terra-soft);color:var(--terra)}.chip.amber{background:var(--amber-soft);color:#8a5a12}.chip.tea{background:var(--tea-soft);color:var(--tea)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--paper-3);color:var(--ink-2);margin:2px 4px 2px 0}
+.chip.terra{background:var(--terra-soft);color:var(--terra)}.chip.amber{background:var(--amber-soft);color:#8a5a12}.chip.tea{background:var(--tea-soft);color:var(--tea)}.chip.lake{background:var(--lake-soft);color:var(--lake)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:700;background:var(--ink);color:var(--paper);transition:transform .15s}
 .btn:active{transform:scale(.97)}.btn.terra{background:var(--terra);color:#fff}.btn.ghost{background:transparent;border:1px solid var(--line-2);color:var(--ink)}.btn.sm{min-height:32px;padding:5px 11px;font-size:12.5px}
 .hero{position:relative;border-radius:26px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;background:linear-gradient(135deg,#b1462a,#c2841f 55%,#2d5f7c);color:#fff;margin-top:6px;box-shadow:var(--shadow)}
@@ -48,25 +49,59 @@ h1,h2,h3,h4,p{margin:0}
 .hero h1{font-family:var(--serif);font-size:30px;line-height:1.25}.hero p{font-size:13.5px;opacity:.92;margin-top:6px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 8px;text-align:center}
 .stat b{display:block;font-family:var(--serif);font-size:18px;color:var(--terra)}.stat span{font-size:11px;color:var(--ink-3)}
+.alert-strip{display:grid;gap:8px;margin-top:12px}.alert-item{display:flex;gap:10px;align-items:center;padding:11px 13px;background:var(--amber-soft);color:#6f4a10;border-radius:var(--radius-s);font-size:13px;font-weight:600}
 .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.tool{display:flex;align-items:center;gap:10px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);box-shadow:var(--shadow)}
 .tool .ic{width:34px;height:34px;border-radius:10px;background:var(--paper-3);display:grid;place-items:center;font-size:17px;flex:none}.tool b{display:block;font-size:14px}.tool span{font-size:11.5px;color:var(--ink-3)}
-.spot-grid,.day-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.spot-grid,.day-grid,.pose-grid,.team-grid,.stay-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .s-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden;box-shadow:var(--shadow)}
 .s-card .im{width:100%;aspect-ratio:4/3;object-fit:cover;background:linear-gradient(135deg,var(--paper-3),var(--terra-soft));display:grid;place-items:center;color:var(--ink-3);font-size:12px}
 .s-card .tx{padding:10px 11px}.s-card b{font-family:var(--serif);font-size:15px}.s-card p{font-size:12px;color:var(--ink-2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .day-card{display:flex;gap:12px;align-items:center;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);box-shadow:var(--shadow)}
 .day-card .no{width:44px;height:44px;border-radius:12px;background:var(--terra);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:16px;flex:none}
 .day-card b{font-size:14.5px}.day-card span{font-size:12px;color:var(--ink-3)}
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}.hscroll>*{flex:0 0 78%}
+.searchbar{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px 13px;box-shadow:var(--shadow-s);margin-top:12px}
+.searchbar svg{width:17px;height:17px;color:var(--ink-3);flex:none}.searchbar input{border:none;outline:none;background:none;font-family:inherit;font-size:14.5px;color:var(--ink);width:100%}
 .tl{position:relative;padding-left:20px;margin-top:10px}.tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line-2)}
 .tl-item{position:relative;padding:0 0 16px}.tl-item:before{content:"";position:absolute;left:-19px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 3px var(--terra-soft)}
 .tl-item .t{font-size:12px;font-weight:700;color:var(--amber)}.tl-item b{display:block;font-size:14.5px;margin:1px 0}.tl-item p{font-size:13px;color:var(--ink-2)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 12px}.fact span{font-size:11px;color:var(--ink-3);display:block}.fact b{font-size:13px;font-weight:600}
 .article{font-size:14.5px;color:var(--ink-2)}.article h3{font-family:var(--serif);font-size:18px;color:var(--ink);margin:16px 0 4px}.article p{margin:7px 0}
+.map-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.map-daysel{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line-2);font-size:13px;font-weight:700;color:var(--ink)}
+.map-daysel:after{content:"▾";font-size:11px;color:var(--ink-3)}
+.mp-mask{position:fixed;inset:0;background:rgba(20,14,10,.45);z-index:150;display:none}.mp-mask.on{display:block}
+.mp-panel{position:fixed;left:0;right:0;bottom:0;z-index:151;background:var(--card);border-radius:22px 22px 0 0;padding:8px 0 calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.25);max-height:72vh;overflow:auto;transform:translateY(105%);transition:transform .22s ease}
+.mp-panel.on{transform:none}.mp-panel .mp-h{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 6px;font-weight:700}.mp-close{width:32px;height:32px;border-radius:50%;background:var(--paper-3)}
+.mp-opt{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:13px 18px;font-size:14.5px;border-bottom:1px solid var(--line)}
+.mp-opt.on{color:var(--terra);font-weight:700}.mp-opt.on:after{content:"✓"}
+.route-svg{width:100%;height:260px;background:var(--paper-2);transition:all .25s ease}
+.map-legend{display:flex;gap:10px;flex-wrap:wrap;padding:8px 14px;font-size:11.5px;color:var(--ink-2)}
+.map-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.navleg{padding:13px 15px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--card);margin-top:9px}.navleg .from{font-size:12px;color:var(--ink-3)}.navleg b{font-size:14.5px}.navleg p{font-size:13px;color:var(--ink-2);margin:4px 0}
+.restlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wx-bar{display:flex;align-items:flex-end;gap:6px;height:120px;padding:12px 4px 0}.wx-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0}.wx-bar i{display:block;width:100%;max-width:26px;border-radius:8px 8px 2px 2px;background:linear-gradient(var(--terra),var(--lake))}.wx-col small{font-size:10px;color:var(--ink-3);white-space:nowrap}
+.pose-im{display:block;width:100%;aspect-ratio:3/4;background-color:#e9dfcd;background-size:300% 300%;background-repeat:no-repeat;border-radius:12px 12px 0 0}
+.pose-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden;box-shadow:var(--shadow-s)}
+.pose-card .tx{padding:9px 10px}.pose-card b{font-size:13.5px;display:block}.pose-card p{font-size:12px;color:var(--ink-2);margin-top:3px}
+.ck-item{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}.ck-item input{width:20px;height:20px;margin-top:2px;accent-color:var(--terra)}.ck-item small{display:block;color:var(--ink-3);font-size:12px}
+.ck-bar{height:8px;border-radius:999px;background:var(--paper-3);overflow:hidden;margin-top:6px}.ck-bar i{display:block;height:100%;background:var(--terra);border-radius:999px;transition:width .2s}
+.budget-switch{display:inline-flex;background:var(--paper-3);border-radius:999px;padding:3px;gap:2px;margin:8px 0}.budget-switch button{padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink-2)}.budget-switch button.on{background:var(--card);color:var(--terra);box-shadow:var(--shadow-s)}
+.brow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13.5px}.brow span{color:var(--ink-2)}.brow b{white-space:nowrap}
 .lb{position:fixed;inset:0;z-index:200;background:rgba(10,8,6,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:10px}
 .lb.on{display:flex}.lb img{max-width:94vw;max-height:76vh;object-fit:contain;border-radius:10px}.lb p{color:#f1e8db;font-size:13px;text-align:center;max-width:90vw}
-@media(min-width:820px){
+.lbpose{display:none;width:min(92vw,420px);aspect-ratio:3/4;border-radius:10px;background-size:300% 300%;background-repeat:no-repeat;background-color:#1b1714}
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 24px);transform:translate(-50%,10px);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:300}.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.footer{padding:26px 0 10px;font-size:12px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:24px}
+@media(min-width:760px){
   .topnav{display:flex}.tabbar{display:none}.page{padding-bottom:50px}.wrap{padding:0 26px}
-  .spot-grid{grid-template-columns:repeat(3,1fr)}.day-grid{grid-template-columns:1fr 1fr}.tool-grid{grid-template-columns:repeat(4,1fr)}
-  .stats{grid-template-columns:repeat(4,1fr)}
+  .spot-grid{grid-template-columns:repeat(3,1fr)}.pose-grid{grid-template-columns:repeat(4,1fr)}.team-grid,.stay-grid{grid-template-columns:repeat(2,1fr)}
+  .tool-grid{grid-template-columns:repeat(4,1fr)}.stats{grid-template-columns:repeat(4,1fr)}.hscroll>*{flex-basis:31%}
+  .mp-mask{background:transparent}.mp-panel{position:absolute;left:auto;right:14px;bottom:auto;top:52px;width:240px;border-radius:16px;transform:none;display:none;padding:6px 0;max-height:320px}
+  .mp-panel.on{display:block}.mp-panel .mp-h{padding:8px 14px 4px}.mp-opt{padding:9px 14px;font-size:13.5px}
+  .facts{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -74,111 +109,335 @@ h1,h2,h3,h4,p{margin:0}
 <header class="topbar"><div class="wrap">
   <a class="brand" href="#/home"><span class="mark">山</span><b id="brandname">旅行路书</b></a>
   <nav class="topnav" id="topnav">
-    <a href="#/home" data-r="home">首页</a><a href="#/days" data-r="days">行程</a><a href="#/spots" data-r="spots">景点</a><a href="#/map" data-r="map">路线</a><a href="#/more" data-r="more">更多</a>
+    <a href="#/home" data-r="home">首页</a><a href="#/days" data-r="days">行程</a><a href="#/spots" data-r="spots">景点</a>
+    <a href="#/map" data-r="map">地图</a><a href="#/nav" data-r="nav">导航</a><a href="#/weather" data-r="weather">天气</a>
+    <a href="#/photo" data-r="photo">出片</a><a href="#/skills" data-r="skills">摄影</a><a href="#/poses" data-r="poses">姿势</a>
+    <a href="#/budget" data-r="budget">预算</a><a href="#/checklist" data-r="checklist">清单</a><a href="#/more" data-r="more">更多</a>
   </nav>
-  <div class="topmeta"><span class="pill" id="party"></span></div>
+  <div class="topmeta"><span class="pill" id="party"></span><a class="icon-btn" href="#/spots" aria-label="搜索景点"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></div>
 </div></header>
 <main id="app"></main>
 <nav class="tabbar" id="tabbar">
   <a href="#/home" data-r="home"><i>⌂</i>首页</a><a href="#/days" data-r="days"><i>▤</i>行程</a><a href="#/spots" data-r="spots"><i>◈</i>景点</a><a href="#/map" data-r="map"><i>↝</i>路线</a><a href="#/more" data-r="more"><i>•••</i>更多</a>
 </nav>
-<div class="lb" id="lb"><img id="lbimg" alt=""><p id="lbtxt"></p></div>
+<div class="lb" id="lb"><img id="lbimg" alt=""><div class="lbpose" id="lbpose"></div><p id="lbtxt"></p></div>
+<div class="toast" id="toast"></div>
 <script>
-/* ======== 示例数据：正式使用时替换成真实旅游计划 ======== */
+/* ============================================================
+   旅行路书路由骨架（starter）
+   说明：这里只演示数据形状 + 全部 21 条路由 + 关键交互起点。
+   正式生成时必须按 references/feature-parity.md 把每页内容与数据补全，
+   并用 references/data-model.md 的字段结构替换示例数据。
+   ============================================================ */
 const TRIP = {
-  title: "示例旅行路书", sub: "3 天 2 晚 · 8 人 2 车", dates: "2027-01-01 — 01-03",
-  people: 8, rooms: 4, cars: 2, days: 3,
-  spots: [
-    { id:"spot_a", name:"示例景点 A", area:"area_a", img:"", tagline:"上午光线最好", intro:"在这里写 150—300 字简介。", history:[{t:"历史一",d:"……"},{t:"历史二",d:"……"},{t:"历史三",d:"……"}], custom:"风土人情……", highlights:[{t:"打卡点 1",d:"……",tip:"站左侧、低机位",pose:"回眸"}], tips:["门票：以景区为准","建议 2 小时"], kesong:{q:"示例景点A",tip:"搜地名找机位"} },
-    { id:"spot_b", name:"示例景点 B", area:"area_a", img:"", tagline:"日落机位", intro:"简介……", history:[{t:"历史一",d:"……"}], custom:"……", highlights:[{t:"打卡点",d:"……",tip:"……"}], tips:["……"], kesong:{q:"示例景点B",tip:"……"} }
-  ],
-  areas: { area_a:{ name:"示例片区" } },
-  daysData: [
-    { n:1, date:"2027-01-01", wd:"周五", title:"抵达 · 第一站", route:"起点 → 景点 A", timeline:[{t:"14:00",place:"示例景点 A",what:"游览、拍人像",tip:"下午顺光",spot:"spot_a"}], notes:["提醒：提前预约"] },
-    { n:2, date:"2027-01-02", wd:"周六", title:"全天游览", route:"景点 A → 景点 B", timeline:[{t:"17:30",place:"示例景点 B",what:"等日落",tip:"提前 40 分钟到",spot:"spot_b"}], notes:[] },
-    { n:3, date:"2027-01-03", wd:"周日", title:"返程", route:"返程", timeline:[], notes:[] }
-  ],
-  segs: [{ a:"起点", b:"示例片区", km:120, time:"2h", note:"高速 + 盘山路" }]
+  title: "示例旅行路书", sub: "3 天 2 晚 · 8 人 · 2 辆车", dates: "2027-01-01 — 01-03",
+  start: "2027-01-01", end: "2027-01-03", days: 3, nights: 2, people: 8, rooms: 4, cars: 2,
+  transport: { mode: "self_drive", label: "2 辆车", rental: 900, flightPerPerson: 1000 }
 };
+const DB = {
+  areas: {
+    area_a: { id:"area_a", name:"示例片区 A", en:"AREA A", color:"#B1462A", lat:25.04, lon:102.71,
+      tagline:"示例片区的一句话亮点", days:[1,2], img:"", intro:["为什么来：第一段示例文字。","为什么来：第二段示例文字。"],
+      play:"怎么玩：建议停留节奏、先后顺序与注意事项。", food:["当地菜 A","当地小吃 B"],
+      stay:"建议住在片区中心，方便早起看日出。", drive:"从机场到片区约 1.5 小时，山路多弯。", spots:["spot_a","spot_b"] }
+  },
+  spots: [
+    { id:"spot_a", name:"示例景点 A", en:"SPOT A", area:"area_a", label:"日出云海", tagline:"上午光线最好，适合拍人像与远景",
+      days:[1,2], img:"",
+      facts:{ best:"清晨日出前 30 分钟", ticket:"免费（以景区当日公告为准）", stay:"1.5—2 小时", steps:"观景台 → 步道 → 村寨", alt:"约 1700m", park:"游客中心停车场" },
+      intro:["这是哪、看什么：第一段示例文字（正式内容写 2—4 段，合计 ≥800 字）。","为什么值得来：第二段示例文字。"],
+      highlights:[
+        { t:"观景台日出", d:"东侧观景台视野最开阔，可看到云海与远山。", tip:"提前 40 分钟到，f/8、ISO 100、三脚架", pose:"侧身倚栏看远方" },
+        { t:"步道慢走", d:"沿栈道走 20 分钟，两侧是当地农田与村落。", tip:"低机位拍走路抓拍，用长焦压缩背景", pose:"走路抓拍" },
+        { t:"村寨人文", d:"看传统民居与日常劳作，先问再拍。", tip:"85mm 人像，避开正午顶光", pose:"倚墙侧身" },
+        { t:"观景台合影", d:"家长团在观景台一字排开。", tip:"长辈坐前排，后排从缝隙露脸", pose:"一字排开" }
+      ],
+      history:{ lead:"导语：一句话点出这里的来历。", para:["背景段一：交代地理与村落形成。","背景段二：交代近代变化与保护。"],
+        timeline:[{t:"数百年前",d:"先民在此开垦定居（示例）。"},{t:"近代",d:"古驿道/村寨格局形成（示例）。"},{t:"近年",d:"成为摄影与人文旅行目的地（示例）。"}] },
+      custom:[{i:"🏠",t:"传统民居",d:"建筑特色与生活场景。"},{i:"🌾",t:"农事节律",d:"不同季节的田间活动。"},{i:"🎉",t:"地方节庆",d:"节日与待客方式。"},{i:"📷",t:"拍摄礼仪",d:"进村先问、不怼脸拍老人。"}],
+      tips:["提前查好日出时间","观景台台阶有霜穿防滑鞋","停车以现场为准"],
+      family:["观景台离停车场约 300 米，老人慢走可以","清晨 0℃，给老人备暖宝宝和保温杯"],
+      gallery:[],
+      nearby:["spot_b"],
+      kesong:{ q:"示例景点A", tip:"观景台左侧是经典机位；先搜地名看实拍角度", note:"可颂无公开网页版机位深链" }
+    },
+    { id:"spot_b", name:"示例景点 B", en:"SPOT B", area:"area_a", label:"日落古镇", tagline:"傍晚光线最有氛围",
+      days:[2], img:"",
+      facts:{ best:"日落前 1 小时", ticket:"以景区当日公告为准", stay:"2 小时", steps:"主街 → 桥头 → 河边", alt:"约 1500m", park:"古镇游客中心停车场" },
+      intro:["示例景点 B 的简介第一段。","示例景点 B 的简介第二段。"],
+      highlights:[{t:"桥头日落",d:"桥面与晚霞同框。",tip:"提前 30 分钟占桥头位置",pose:"背影看远方"},{t:"老街慢走",d:"青石板与木门适合拍人像。",tip:"侧逆光拍发丝光",pose:"回眸"},{t:"河边倒影",d:"低机位拍倒影。",tip:"手机贴近水面",pose:"蹲姿"},{t:"小店门口",d:"坐门口台阶。",tip:"自然抓拍",pose:"侧坐"}],
+      history:{lead:"示例景点 B 的历史导语。",para:["背景一。","背景二。"],timeline:[{t:"明清",d:"示例来历。"},{t:"近代",d:"示例发展。"},{t:"当代",d:"示例保护。"}]},
+      custom:[{i:"🏮",t:"老街生活",d:"示例。"},{i:"🍵",t:"茶馆文化",d:"示例。"},{i:"🎭",t:"民俗活动",d:"示例。"},{i:"📷",t:"拍摄礼仪",d:"示例。"}],
+      tips:["傍晚人多注意随身物品","石板路穿防滑鞋","吃饭避开景区正门高价店"],
+      family:["老人在桥头平地休息，不用下河边台阶"],
+      gallery:[], nearby:["spot_a"], kesong:{ q:"示例景点B", tip:"桥头北侧是经典机位", note:"可颂无公开深链" }
+    }
+  ],
+  days: [
+    { n:1, date:"2027-01-01", wd:"周五", title:"抵达 · 第一站", route:"起点 → 示例片区 A", km:120, drive:"约 2h", stay:"示例片区 A（住 1 晚）", ticket:"示例景点 A 免费", alt:"约 1700m", meal:"当地家常菜", weather:"晴，2—16℃", img:"",
+      timeline:[{t:"14:00",title:"抵达并取车",d:"检查车况/行李，去第一站。",note:"取车后先加油，确认停车点。",spot:""},{t:"17:30",title:"示例景点 A 日落",d:"看晚霞与远景，拍打卡照。",note:"提前 40 分钟到机位。",spot:"spot_a"}] },
+    { n:2, date:"2027-01-02", wd:"周六", title:"全天游览", route:"示例片区 A → 示例景点 B", km:80, drive:"约 1.5h", stay:"示例片区 A（住 1 晚）", ticket:"示例景点 B 以公告为准", alt:"约 1600m", meal:"古镇小吃", weather:"多云，4—18℃", img:"",
+      timeline:[{t:"08:00",title:"示例景点 A 日出",d:"日出与云海。",note:"清晨 0℃，穿厚外套。",spot:"spot_a"},{t:"15:30",title:"示例景点 B 老街",d:"慢走老街、拍人像。",note:"侧逆光更好看。",spot:"spot_b"}] },
+    { n:3, date:"2027-01-03", wd:"周日", title:"返程", route:"示例片区 A → 起点", km:120, drive:"约 2h", stay:"—", ticket:"—", alt:"—", meal:"路上简餐", weather:"晴，6—18℃", img:"",
+      timeline:[{t:"10:00",title:"退房返程",d:"预留还车/安检时间。",note:"提前检查证件与行李。",spot:""}] }
+  ],
+  segs:[
+    { a:"起点", b:"示例片区 A", km:120, time:"约 2h", fee:"过路费约 50 元", road:"Gxx → Sxx", note:"最后一段山路弯多，控制车速。" },
+    { a:"示例片区 A", b:"示例景点 B", km:40, time:"约 50min", fee:"—", road:"省道", note:"沿途有服务区/观景台。" }
+  ],
+  nav:[
+    { day:1, legs:[{ from:"起点机场", to:"示例景点 A", addr:"示例片区 A 游客中心停车场", search:"示例片区A游客中心停车场", km:120, time:"约 2h", tip:"17:00 前到，先占观景台机位", uri:"https://uri.amap.com/search?keyword=%E7%A4%BA%E4%BE%8B%E6%99%AF%E5%8C%BA" }] },
+    { day:2, legs:[{ from:"酒店", to:"示例景点 B", addr:"示例古镇游客中心停车场", search:"示例古镇游客中心停车场", km:40, time:"约 50min", tip:"停游客中心，步行进古镇", uri:"https://uri.amap.com/search?keyword=%E7%A4%BA%E4%BE%8B%E5%8F%A4%E9%95%87" }] }
+  ],
+  rests:[
+    { day:1, items:[{ n:"示例服务区", k:"休息", tip:"约 60km，卫生间/便利店" },{ n:"示例镇上加油站", k:"加油", tip:"进山前加满" }] },
+    { day:2, items:[{ n:"古镇游客中心", k:"休息", tip:"停车、卫生间、补给" }] }
+  ],
+  stations:[{ n:"机场高速口加油站", k:"加油", tip:"取车后先加满" },{ n:"示例镇上加油站", k:"加油", tip:"镇上唯一，晚间可能早关" }],
+  stays:[{ city:"示例片区 A", day:"D1—D2", nights:2, rooms:4, area:"片区中心，步行到观景台", price:"200—350 元/间/晚", total:"1,600—2,800 元", tip:"选有电热毯/空调、热水稳定的；问能否代做早餐。" }],
+  foods:[
+    { name:"当地必吃 A", where:"片区老街", desc:"口味与点菜提示。", img:"" },
+    { name:"当地必吃 B", where:"镇上集市", desc:"早餐或小吃建议。", img:"" },
+    { name:"当地必吃 C", where:"农家乐", desc:"适合团队点菜。", img:"" }
+  ],
+  topics:[
+    { id:"alt", no:"01", title:"海拔与高反", sub:"抵达第一晚别洗澡太晚、别喝酒" },
+    { id:"drive", no:"02", title:"自驾与山路", sub:"进山前加满油，弯道不超车" },
+    { id:"kesong", no:"03", title:"可颂找机位怎么用", sub:"复制搜索词到机位 Tab" },
+    { id:"book", no:"04", title:"预约与购票", sub:"提前查景区公告" },
+    { id:"cloth", no:"05", title:"穿衣与装备", sub:"早晚温差大，洋葱穿衣" }
+  ]
+};
+const SKILLS = [
+  { id:"sunrise", name:"日出", en:"SUNRISE", img:"", tag:"提前 30 分钟到，蓝调到金色一次拍全",
+    when:"日出前 30—40 分钟到位，查好日出时间与云量。", spots:["spot_a"],
+    gear:["三脚架","广角 16—35mm","长焦 70—200mm"],
+    steps:["提前 40 分钟到机位，先拍蓝调","对天空测光，地面找前景","包围曝光拍 3 张","日出后留 10 分钟拍金光"],
+    params:"相机：f/8—f/11，ISO 100，1/30—1/125s；手机：夜景/专业模式，锁定曝光。", mistake:"只拍太阳不拍云和地面，前景全黑。" },
+  { id:"milkyway", name:"银河", en:"MILKYWAY", img:"", tag:"冬季拍猎户座与冬季银河，避开月光",
+    when:"无月夜晚、远离光污染；北半球 1 月拍冬季银河/猎户座。", spots:["spot_a"],
+    gear:["三脚架","大光圈广角 f/1.4—f/2.8","快门线"],
+    steps:["查月相与天气","远离灯光，架稳三脚架","手动对焦到亮星","试拍后正式拍 10—15 秒"],
+    params:"相机：f/2.8，ISO 3200，15—20s；手机：星空/专业模式，ISO 1600—3200，15—30s。", mistake:"用自动对焦或曝光过长导致星星拖线。" }
+];
+const POSES = [
+  { id:"solo", name:"单人", sub:"1 个人也能拍出故事感", items:[{ id:"s01", t:"回眸看镜头", how:"身体侧 45°……手……脚……眼神……", use:"古巷/梯田", src:"真实摄影分享（来源）", sheet:0, cell:0 }] },
+  { id:"duo", name:"双人", sub:"闺蜜/夫妻/朋友", items:[{ id:"d01", t:"背靠背看远方", how:"两人背靠背……", use:"观景台/公路", src:"真实摄影分享（来源）", sheet:0, cell:1 }] },
+  { id:"trio", name:"三人", sub:"三人错落更出片", items:[{ id:"t01", t:"一高两低错落", how:"中间站高……", use:"台阶/红土地", src:"真实摄影分享（来源）", sheet:0, cell:2 }] },
+  { id:"group", name:"多人 · 家长团", sub:"长辈 C 位，年轻人后排", items:[{ id:"g01", t:"长辈 C 位一字排开", how:"长辈坐前排中间……", use:"观景台/古镇牌坊", src:"真实摄影分享（来源）", sheet:0, cell:3 }] }
+];
+const POSE_TIPS = ["长辈坐/蹲前排中间，年轻人站后排","后排从缝隙露脸，不要只露半张","前排双脚并拢斜放，显腿长","统一色系，画面更干净","先拍仪式感正面，再拍搞怪抓拍","连拍抓表情，别喊一二三","多用台阶/斜坡做高低层次","拍完当场给长辈看，确认满意"];
+const PHOTO = [{ day:1, date:"1/1 周五", area:"示例片区 A", items:[{ t:"17:30—18:20", place:"示例景点 A", what:"晚霞与远景", tip:"提前 40 分钟到，f/8、ISO 100、三脚架", spot:"spot_a" }] }];
+const CHECK = [
+  { g:"证件与预约", ic:"🪪", items:[["身份证（每人）","住店、进景区、预约核验"],["景区预约截图","出发前确认"]] },
+  { g:"车辆与驾驶", ic:"🚗", items:[["驾驶证（司机）","取车必备"],["加油/停车零钱","进山前加满"]] },
+  { g:"衣物与保暖", ic:"🧥", items:[["抓绒/薄羽绒","早晚温差大"],["防滑鞋","观景台台阶有霜"]] },
+  { g:"药品与健康", ic:"💊", items:[["常用药","老人慢病药带足"],["晕车药","山路多弯"]] },
+  { g:"摄影与数码", ic:"📷", items:[["三脚架","日出/银河"],["充电宝","低温耗电快"]] },
+  { g:"杂项", ic:"🎒", items:[["保温杯","清晨热饮"],["垃圾袋","山野无痕"]] }
+];
+const ARTICLES = {
+  alt: '<h3>海拔怎么看</h3><p>示例文章：抵达高海拔地区第一晚不要洗澡太晚、不要饮酒，慢走多休息。</p><h3>老人小孩要注意什么</h3><ul><li>出现头痛恶心及时休息。</li><li>行程别排太满。</li></ul>',
+  drive: '<h3>山路怎么开</h3><p>示例文章：进山前加满油，弯道不超车，天黑前到住宿。</p><h3>停车</h3><p>优先停游客中心/观景台停车场。</p>',
+  kesong: '<h3>可颂怎么找机位</h3><p>打开可颂 App 底部「机位」，粘贴景点搜索词，看别人实拍的角度与导航点位。</p><p>可颂没有公开网页版机位深链，所以本站给搜索词复制。</p>',
+  book: '<h3>预约与购票</h3><p>示例文章：提前在官方渠道查景区公告与预约规则。</p>',
+  cloth: '<h3>洋葱穿衣法</h3><p>示例文章：排汗层 + 保暖层 + 防风层，早晚看日出加帽子手套。</p>'
+};
+const MAP_POINTS = [
+  { id:"spot_a", cat:"spot", name:"示例景点 A", sub:"示例片区 A · 日出云海", desc:"日出与远景机位。", coord:[102.71,25.04], link:"#/spot/spot_a", nav:"示例景点A", days:[1,2], img:"" },
+  { id:"spot_b", cat:"spot", name:"示例景点 B", sub:"示例片区 A · 日落古镇", desc:"傍晚最有氛围。", coord:[102.75,25.01], link:"#/spot/spot_b", nav:"示例景点B", days:[2], img:"" },
+  { id:"stay_a", cat:"stay", name:"示例片区 A 住宿", sub:"D1—D2 连住 2 晚", desc:"片区中心，步行到观景台。", coord:[102.72,25.03], link:"#/stay", nav:"示例片区A", days:[1,2], img:"" },
+  { id:"food_a", cat:"food", name:"当地必吃 A", sub:"片区老街", desc:"当地家常菜。", coord:[102.70,25.02], link:"#/food", nav:"示例片区A老街", days:[1,2], img:"" },
+  { id:"fuel_a", cat:"fuel", name:"示例镇上加油站", sub:"加油", desc:"镇上唯一，晚间可能早关。", coord:[102.73,25.05], link:"#/nav", nav:"示例镇上加油站", days:[1,2], img:"" },
+  { id:"rest_a", cat:"rest", name:"示例服务区", sub:"休息/卫生间", desc:"约 60km 处。", coord:[102.78,25.10], link:"#/nav", nav:"示例服务区", days:[1], img:"" }
+];
+const WX_PLACES = [
+  { id:"area_a", name:"示例片区 A", lat:25.04, lon:102.71, min:2, max:16, tip:"早晚 0℃ 左右，穿薄羽绒" },
+  { id:"area_b", name:"示例片区 B", lat:24.8, lon:102.9, min:8, max:20, tip:"白天外套即可，早晚加抓绒" }
+];
+const WX_DAY_AREA = { 1:"area_a", 2:"area_a", 3:"area_b" };
+
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const img = u => u || "";
-function setChrome(){ document.getElementById("brandname").textContent = TRIP.title; document.getElementById("party").textContent = TRIP.people + " 人 · " + TRIP.cars + " 车"; }
+const ph = t => '<div class="im">' + esc(t || "图片") + '</div>';
+function footer(){ return '<div class="footer"><b>关于这份路书</b>：价格与开放时间以景区/商家当日公告为准；图片版权归原作者，仅作旅行参考。<br>收藏、清单、预算保存在本机浏览器 localStorage。</div>'; }
+function setChrome(){ document.getElementById("brandname").textContent = TRIP.title; const p = document.getElementById("party"); p.textContent = TRIP.people + " 人 · " + (TRIP.transport.mode === "self_drive" ? TRIP.cars + " 车" : "公共交通"); }
 function setActive(r){ document.querySelectorAll("[data-r]").forEach(a => a.classList.toggle("on", a.dataset.r === r)); }
-function ph(t){ return '<div class="im">' + esc(t || "图片占位") + '</div>'; }
-function spotCard(s){ return '<a class="s-card" href="#/spot/' + s.id + '">' + (s.img ? '<img class="im" loading="lazy" src="' + img(s.img) + '" alt="' + esc(s.name) + '">' : ph(s.name)) + '<div class="tx"><b>' + esc(s.name) + '</b><div class="chip amber" style="margin:4px 0 2px">' + esc((TRIP.areas[s.area]||{}).name || "") + '</div><p>' + esc(s.tagline || s.intro) + '</p></div></a>'; }
-function viewHome(){
-  return '<div class="page"><div class="wrap">' +
-    '<div class="hero"><div class="in"><div class="eyebrow" style="color:#ffd9a8">TRAVEL PLAN</div><h1>' + esc(TRIP.title) + '</h1><p>' + esc(TRIP.dates) + ' · ' + esc(TRIP.sub) + '</p></div></div>' +
-    '<div class="stats"><div class="stat"><b>' + TRIP.days + '</b><span>天</span></div><div class="stat"><b>' + TRIP.people + '</b><span>人</span></div><div class="stat"><b>' + TRIP.rooms + '</b><span>间房</span></div><div class="stat"><b>' + TRIP.cars + '</b><span>辆车</span></div></div>' +
-    '<div class="tool-grid"><a class="tool" href="#/days"><span class="ic">▤</span><div><b>每日行程</b><span>时间轴与导航</span></div></a><a class="tool" href="#/spots"><span class="ic">◈</span><div><b>景点全库</b><span>' + TRIP.spots.length + ' 个景点</span></div></a><a class="tool" href="#/map"><span class="ic">↝</span><div><b>路线与里程</b><span>' + TRIP.segs.length + ' 段</span></div></a><a class="tool" href="#/more"><span class="ic">•••</span><div><b>更多</b><span>预算 · 清单 · 摄影</span></div></a></div>' +
-    '<h2 class="serif" style="font-size:20px;margin-top:22px">每日速览</h2><div class="day-grid">' + TRIP.daysData.map(d => '<a class="day-card" href="#/day/' + d.n + '"><span class="no">D' + d.n + '</span><div><b>' + esc(d.title) + '</b><br><span>' + esc(d.date + " " + d.wd) + ' · ' + esc(d.route) + '</span></div></a>').join("") + '</div>' +
-    '<h2 class="serif" style="font-size:20px;margin-top:22px">精选景点</h2><div class="spot-grid">' + TRIP.spots.map(spotCard).join("") + '</div>' +
-    '<div class="note-card" style="margin-top:18px"><b>这是骨架</b>把 TRIP 数据换成真实计划，并按 references/site-architecture.md 补齐每日页、景点页、预算、清单、摄影等页面。</div>' +
-  '</div></div>';
+function toast(t){ const el = document.getElementById("toast"); if (!el) return; el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1800); }
+function copyText(t){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => toast("已复制：" + t)).catch(() => fallbackCopy(t)); else fallbackCopy(t); }
+function fallbackCopy(t){ const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("已复制：" + t); } catch (e) { toast("复制失败，请手动复制：" + t); } document.body.removeChild(ta); }
+function spotCard(s){ const a = DB.areas[s.area] || {}; return '<a class="s-card" href="#/spot/' + s.id + '">' + (s.img ? '<img class="im" loading="lazy" src="' + img(s.img) + '" alt="' + esc(s.name) + '">' : ph(s.name)) + '<div class="tx"><b>' + esc(s.name) + '</b><div class="chip amber" style="margin:5px 0 2px">' + esc(a.name || "") + '</div><p>' + esc(s.tagline || "") + '</p></div></a>'; }
+function dayCard(d){ return '<a class="day-card" href="#/day/' + d.n + '"><span class="no">D' + d.n + '</span><div><b>' + esc(d.title) + '</b><br><span>' + esc(d.date + " " + d.wd) + ' · ' + esc(d.route) + '</span></div></a>'; }
+function phead(eyebrow, h1, p){ return '<div class="phead"><div class="eyebrow">' + esc(eyebrow) + '</div><h1>' + esc(h1) + '</h1><p>' + esc(p) + '</p></div>'; }
+function navDayHtml(day){ const nd = DB.nav.find(x => x.day === day); const r = DB.rests.find(x => x.day === day); let h = "";
+  if (nd) h += '<div class="card" style="padding:14px 15px;margin-top:12px"><div class="eyebrow">今日导航目的地</div>' + nd.legs.map(l => '<div class="navleg"><div class="from">' + esc(l.from) + ' →</div><b>' + esc(l.to) + '</b><p>' + esc(l.addr || "") + (l.tip ? ' · ' + esc(l.tip) : '') + '</p><div><button class="btn sm terra" data-copy="' + esc(l.search) + '">复制搜索词</button> <a class="btn sm ghost" href="' + esc(l.uri || "#/nav") + '" target="_blank" rel="noopener">高德打开</a></div></div>').join("") + '</div>';
+  if (r) h += '<div class="note-card"><b>沿途休息与补给点</b>' + r.items.map(it => '<span class="chip lake">' + esc(it.k) + '</span><b style="display:inline">' + esc(it.n) + '</b> ' + esc(it.tip) + '<br>').join("") + '</div>';
+  return h;
 }
-function viewDays(){
-  return '<div class="page"><div class="wrap"><div class="phead"><div class="eyebrow">ITINERARY</div><h1>' + TRIP.days + ' 天行程</h1><p>点开每天看时间轴、路线与提醒。</p></div>' +
-    '<div class="day-grid">' + TRIP.daysData.map(d => '<a class="day-card" href="#/day/' + d.n + '"><span class="no">D' + d.n + '</span><div><b>' + esc(d.title) + '</b><br><span>' + esc(d.date + " " + d.wd) + " · " + esc(d.route) + '</span></div></a>').join("") + '</div></div></div>';
-}
-function viewDay(n){
-  const d = TRIP.daysData.find(x => x.n === n) || TRIP.daysData[0]; if (!d) return viewDays();
-  return '<div class="page"><div class="wrap"><a class="backline" href="#/days">← 全部行程</a><div class="phead"><div class="eyebrow">DAY ' + d.n + ' · ' + esc(d.date) + ' ' + esc(d.wd) + '</div><h1>' + esc(d.title) + '</h1><p>' + esc(d.route) + '</p></div>' +
-    '<div class="card" style="padding:16px"><div class="tl">' + d.timeline.map(x => '<div class="tl-item"><span class="t">' + esc(x.t) + '</span><b>' + esc(x.place) + '</b><p>' + esc(x.what) + (x.tip ? ' · ' + esc(x.tip) : '') + '</p>' + (x.spot ? '<a class="chip terra" href="#/spot/' + x.spot + '">查看景点 →</a>' : '') + '</div>').join("") + '</div></div>' +
-    (d.notes && d.notes.length ? '<div class="note-card"><b>当天提醒</b>' + d.notes.map(esc).join("<br>") + '</div>' : '') +
-    '<div style="display:flex;gap:8px;margin-top:14px">' + (d.n > 1 ? '<a class="btn ghost sm" href="#/day/' + (d.n - 1) + '">← D' + (d.n - 1) + '</a>' : '') + (d.n < TRIP.daysData.length ? '<a class="btn terra sm" href="#/day/' + (d.n + 1) + '">D' + (d.n + 1) + ' →</a>' : '') + '</div></div></div>';
-}
-function viewSpots(){
-  return '<div class="page"><div class="wrap"><div class="phead"><div class="eyebrow">SPOTS</div><h1>景点全库</h1><p>共 ' + TRIP.spots.length + ' 个景点，按片区筛选。</p></div>' +
-    '<div class="spot-grid">' + TRIP.spots.map(spotCard).join("") + '</div></div></div>';
-}
-function viewSpot(id){
-  const s = TRIP.spots.find(x => x.id === id); if (!s) return viewSpots();
-  return '<div class="page"><div class="wrap"><a class="backline" href="#/spots">← 景点全库</a><div class="phead"><div class="eyebrow">' + esc((TRIP.areas[s.area]||{}).name || "SPOT") + '</div><h1>' + esc(s.name) + '</h1><p>' + esc(s.tagline || "") + '</p></div>' +
-    (s.img ? '<div class="card"><img loading="lazy" src="' + img(s.img) + '" alt="' + esc(s.name) + '"></div>' : '') +
-    '<div class="card" style="padding:16px;margin-top:12px"><p>' + esc(s.intro) + '</p></div>' +
-    '<h2 class="serif" style="font-size:20px;margin-top:20px">历史典故</h2><div class="tl">' + (s.history||[]).map(h => '<div class="tl-item"><b>' + esc(h.t) + '</b><p>' + esc(h.d) + '</p></div>').join("") + '</div>' +
-    '<h2 class="serif" style="font-size:20px;margin-top:12px">风土人情</h2><div class="card" style="padding:16px"><p>' + esc(s.custom) + '</p></div>' +
-    '<h2 class="serif" style="font-size:20px;margin-top:20px">推荐打卡点</h2>' + (s.highlights||[]).map(h => '<div class="note-card"><b>' + esc(h.t) + '</b><p>' + esc(h.d) + '</p>' + (h.tip ? '<div class="chip tea" style="margin-top:6px">拍法：' + esc(h.tip) + '</div>' : '') + '</div>').join("") +
-    '<h2 class="serif" style="font-size:20px;margin-top:20px">实用信息</h2><div class="note-card">' + (s.tips||[]).map(t => '<div>· ' + esc(t) + '</div>').join("") + '</div>' +
-    (s.kesong ? '<div class="note-card"><b>可颂找机位</b><p>' + esc(s.kesong.tip) + '</p><button class="btn terra sm" data-copy="' + esc(s.kesong.q) + '">复制搜索词：' + esc(s.kesong.q) + '</button></div>' : '') +
-  '</div></div>';
-}
-function viewMap(){
-  return '<div class="page"><div class="wrap"><div class="phead"><div class="eyebrow">ROUTE</div><h1>路线与里程</h1><p>按真实经纬度画上北下南的示意图，并列出每段驾驶信息。</p></div>' +
-    TRIP.segs.map((s,i) => '<div class="card" style="padding:14px 16px;margin-bottom:10px"><b>' + (i+1) + '. ' + esc(s.a) + ' → ' + esc(s.b) + '</b><div style="margin-top:6px"><span class="chip terra">' + s.km + ' km</span> <span class="chip">' + esc(s.time) + '</span></div><p style="font-size:13px;color:var(--ink-2);margin-top:5px">' + esc(s.note) + '</p></div>').join("") +
-  '</div></div>';
-}
-function viewMore(){
-  const links = [["#/days","每日行程","D1—D"+TRIP.days],["#/spots","景点全库",TRIP.spots.length+" 个"],["#/map","路线与里程",TRIP.segs.length+" 段"]];
-  return '<div class="page"><div class="wrap"><div class="phead"><div class="eyebrow">MORE</div><h1>更多</h1><p>预算、清单、住宿、摄影、姿势、美食、团队等页面在此扩展。</p></div>' +
-    '<div class="tool-grid">' + links.map(l => '<a class="tool" href="' + l[0] + '"><span class="ic">›</span><div><b>' + l[1] + '</b><span>' + l[2] + '</span></div></a>').join("") + '</div>' +
-    '<div class="note-card"><b>扩展指引</b>按 references/site-architecture.md 增加 #/photo、#/skills、#/poses、#/budget、#/checklist 等路由与对应 view 函数。</div>' +
-  '</div></div>';
-}
-function parseHash(){ const h = location.hash.replace(/^#\/?/, ""); const [name, arg] = h.split("/"); return { name: name || "home", arg: arg || "" }; }
+function viewHome(){ return '<div class="page"><div class="wrap"><div class="hero"><div class="in"><div class="eyebrow" style="color:#ffd9a8">TRAVEL PLAN</div><h1>' + esc(TRIP.title) + '</h1><p>' + esc(TRIP.dates) + ' · ' + esc(TRIP.sub) + '</p></div></div>' +
+  '<div class="stats"><div class="stat"><b>' + TRIP.days + '</b><span>天</span></div><div class="stat"><b>' + TRIP.people + '</b><span>人</span></div><div class="stat"><b>' + TRIP.rooms + '</b><span>间房</span></div><div class="stat"><b>' + (TRIP.transport.mode === "self_drive" ? TRIP.cars + " 辆" : "公交") + '</b><span>' + (TRIP.transport.mode === "self_drive" ? "车" : "出行") + '</span></div></div>' +
+  '<div class="alert-strip"><a class="alert-item" href="#/topic/alt">⚠️ 提醒 1：海拔与休息 · 第一晚别太晚洗澡</a><a class="alert-item" href="#/topic/book">📌 提醒 2：提前查景区预约与开放公告</a><a class="alert-item" href="#/photo">📷 提醒 3：日出日落时间与出片机位</a></div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:22px">每日速览</h2><div class="hscroll">' + DB.days.map(dayCard).join("") + '</div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:10px">目的地与片区</h2><div class="spot-grid">' + Object.values(DB.areas).map(a => '<a class="s-card" href="#/area/' + a.id + '"><div class="tx"><b>' + esc(a.name) + '</b><p>' + esc(a.tagline) + '</p></div></a>').join("") + '</div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:22px">必去景点</h2><div class="hscroll">' + DB.spots.map(spotCard).join("") + '</div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:22px">旅行工具箱</h2><div class="tool-grid">' + [["#/nav","🧭","每段导航","精准目的地"],["#/weather","🌤","天气趋势","穿衣指数"],["#/map","🗺","地图与路线","按天聚焦"],["#/photo","📷","出片时间表","日出晚霞"],["#/skills","📚","摄影技巧","银河星轨"],["#/poses","🧍","拍照姿势","真实实拍"],["#/kesong","📱","可颂找机位","搜索词复制"],["#/budget","💰","费用预算","分项人均"],["#/checklist","✅","行前清单","可本地保存"],["#/stay","🏨","住宿","分段推荐"],["#/team","👥","团队分工","角色与规矩"]].map(t => '<a class="tool" href="' + t[0] + '"><span class="ic">' + t[1] + '</span><div><b>' + t[2] + '</b><span>' + t[3] + '</span></div></a>').join("") + '</div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:22px">美食 · 这一路吃什么</h2><div class="hscroll">' + DB.foods.map(f => '<a class="s-card" href="#/food"><div class="tx"><b>' + esc(f.name) + '</b><p>' + esc(f.where) + " · " + esc(f.desc) + '</p></div></a>').join("") + '</div>' + footer() + '</div></div>'; }
+function viewDays(){ return '<div class="page"><div class="wrap"><a class="backline" href="#/home">← 首页</a>' + phead("ITINERARY", TRIP.days + " 天行程", "点开每天看时间轴、当日导航与休息补给。") + '<div class="day-grid">' + DB.days.map(dayCard).join("") + '</div>' + footer() + '</div></div>'; }
+function viewDay(n){ const d = DB.days.find(x => x.n === n) || DB.days[0]; if (!d) return viewDays(); return '<div class="page"><div class="wrap"><a class="backline" href="#/days">← 全部行程</a>' + phead("DAY " + d.n + " · " + d.date + " " + d.wd, d.title, d.route) +
+  '<div class="facts"><div class="fact"><span>里程 / 车程</span><b>' + esc((d.km || "—") + " km · " + (d.drive || "—")) + '</b></div><div class="fact"><span>住宿</span><b>' + esc(d.stay || "—") + '</b></div><div class="fact"><span>门票</span><b>' + esc(d.ticket || "—") + '</b></div><div class="fact"><span>海拔</span><b>' + esc(d.alt || "—") + '</b></div><div class="fact"><span>吃什么</span><b>' + esc(d.meal || "—") + '</b></div><div class="fact"><span>天气</span><b><a href="#/weather">' + esc(d.weather || "看天气") + ' →</a></b></div></div>' +
+  '<div style="margin-top:12px">' + DB.days.map(x => '<a class="chip ' + (x.n === d.n ? "terra" : "") + '" href="#/day/' + x.n + '">D' + x.n + '</a>').join("") + '</div>' +
+  '<div class="card" style="padding:16px;margin-top:12px"><div class="eyebrow">当日时间轴</div><div class="tl">' + d.timeline.map(x => '<div class="tl-item"><span class="t">' + esc(x.t) + '</span><b>' + esc(x.title || x.place) + '</b><p>' + esc(x.d || x.what) + (x.note || x.tip ? ' · ' + esc(x.note || x.tip) : '') + '</p>' + (x.spot ? '<a class="chip terra" href="#/spot/' + x.spot + '">查看景点详情 →</a>' : '') + '</div>').join("") + '</div></div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:20px">今天会去</h2><div class="hscroll">' + d.timeline.filter(x => x.spot).map(x => DB.spots.find(s => s.id === x.spot)).filter(Boolean).map(spotCard).join("") + '</div>' +
+  '<div class="note-card"><b>交通 / 司机提示</b>' + (TRIP.transport.mode === "self_drive" ? "山路弯多不超车，两车约定集合点；司机轮换。" : "提前查班次与末班时间，留足换乘与打车时间。") + '</div>' +
+  navDayHtml(d.n) +
+  '<div style="display:flex;gap:8px;margin-top:16px">' + (d.n > 1 ? '<a class="btn ghost sm" href="#/day/' + (d.n - 1) + '">← D' + (d.n - 1) + '</a>' : '') + (d.n < DB.days.length ? '<a class="btn terra sm" href="#/day/' + (d.n + 1) + '">D' + (d.n + 1) + ' →</a>' : '') + '</div>' + footer() + '</div></div>'; }
+let SPOT_FILTER = { q:"", area:"all", fav:false };
+function favs(){ try { return JSON.parse(localStorage.getItem("yn2027_fav") || "[]"); } catch (e) { return []; } }
+function viewSpots(){ const fs = favs(); const q = SPOT_FILTER.q.trim().toLowerCase(); const list = DB.spots.filter(s => {
+  const a = DB.areas[s.area] || {}; if (SPOT_FILTER.fav && fs.indexOf(s.id) < 0) return false; if (SPOT_FILTER.area !== "all" && s.area !== SPOT_FILTER.area) return false;
+  if (!q) return true; return [s.name, s.en, s.label, s.tagline, a.name, (s.intro || []).join(" ")].join(" ").toLowerCase().indexOf(q) >= 0; });
+  return '<div class="page"><div class="wrap">' + phead("SPOTS", "景点全库", "共 " + DB.spots.length + " 个景点，可按片区筛选、搜索与收藏。") +
+    '<div class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="spotq" type="search" placeholder="搜景点名、关键词：日出 / 云海 / 古桥…" value="' + esc(SPOT_FILTER.q) + '"></div>' +
+    '<div style="margin-top:10px"><button class="chip ' + (SPOT_FILTER.area === "all" ? "terra" : "") + '" data-area="all">全部</button>' + Object.values(DB.areas).map(a => '<button class="chip ' + (SPOT_FILTER.area === a.id ? "terra" : "") + '" data-area="' + a.id + '">' + esc(a.name) + '</button>').join("") + '<button class="chip ' + (SPOT_FILTER.fav ? "terra" : "") + '" data-fav="1">♥ 我的收藏 (' + fs.length + ')</button></div>' +
+    (list.length ? '<div class="spot-grid">' + list.map(spotCard).join("") + '</div>' : '<div class="note-card">没有找到匹配的景点，换个关键词或点「全部」。</div>') + footer() + '</div></div>'; }
+function viewSpot(id){ const s = DB.spots.find(x => x.id === id); if (!s) return viewSpots(); const a = DB.areas[s.area] || {}; const isFav = favs().indexOf(s.id) >= 0;
+  return '<div class="page"><div class="wrap"><a class="backline" href="#/spots">← 景点全库</a>' +
+  '<div class="card" style="margin-top:8px"><div style="padding:18px 16px;background:linear-gradient(135deg,var(--terra),var(--lake));color:#fff"><div class="eyebrow" style="color:#ffe2c2">' + esc(a.name || "") + ' · ' + esc(s.label || "") + '</div><h1 class="serif" style="font-size:26px">' + esc(s.name) + '</h1><p style="opacity:.9;font-size:13.5px;margin-top:4px">' + esc(s.tagline) + '</p></div></div>' +
+  '<div style="margin-top:8px"><button class="btn sm ' + (isFav ? "terra" : "ghost") + '" id="favbtn" data-id="' + s.id + '">' + (isFav ? "♥ 已收藏" : "♡ 收藏") + '</button></div>' +
+  '<div style="margin-top:10px"><button class="chip" data-sec="sec-intro">简介</button><button class="chip" data-sec="sec-hl">打卡点</button><button class="chip" data-sec="sec-history">历史典故</button><button class="chip" data-sec="sec-custom">风土人情</button><button class="chip" data-sec="sec-tips">实用信息</button><button class="chip" data-sec="sec-gallery">图片</button><button class="chip" data-sec="sec-near">周边</button></div>' +
+  '<div class="card" style="padding:16px;margin-top:12px" id="sec-intro"><div class="eyebrow">简介</div>' + (s.intro || []).map(p => '<p style="font-size:14.5px;color:var(--ink-2);margin:6px 0">' + esc(p) + '</p>').join("") +
+    '<div class="facts">' + Object.entries(s.facts || {}).map(([k, v]) => '<div class="fact"><span>' + esc({best:"最佳时间",ticket:"门票",stay:"建议停留",steps:"游玩方式",alt:"海拔",park:"停车/到达"}[k] || k) + '</span><b>' + esc(v) + '</b></div>').join("") + '</div></div>' +
+  '<h2 class="serif" id="sec-hl" style="font-size:20px;margin-top:20px">推荐打卡点与项目</h2>' + (s.highlights || []).map((h, i) => '<div class="note-card"><b>' + (i + 1) + '. ' + esc(h.t) + '</b><p>' + esc(h.d) + '</p>' + (h.tip ? '<div class="chip tea">拍法：' + esc(h.tip) + '</div>' : '') + (h.pose ? '<div class="chip amber">姿势：' + esc(h.pose) + '</div>' : '') + '</div>').join("") +
+  '<h2 class="serif" id="sec-history" style="font-size:20px;margin-top:20px">历史典故</h2><div class="card" style="padding:16px"><div class="tl"><div class="tl-item"><b>导语</b><p>' + esc(s.history.lead) + '</p></div><div class="tl-item"><b>背景</b><p>' + (s.history.para || []).map(esc).join(" ") + '</p></div>' + (s.history.timeline || []).map(h => '<div class="tl-item"><span class="t">' + esc(h.t) + '</span><p>' + esc(h.d) + '</p></div>').join("") + '</div></div>' +
+  '<h2 class="serif" id="sec-custom" style="font-size:20px;margin-top:20px">风土人情</h2><div class="spot-grid">' + (s.custom || []).map(c => '<div class="note-card"><b>' + esc(c.i + " " + c.t) + '</b><p>' + esc(c.d) + '</p></div>').join("") + '</div>' +
+  '<h2 class="serif" id="sec-tips" style="font-size:20px;margin-top:20px">实用信息</h2><div class="note-card"><b>注意事项</b>' + (s.tips || []).map(t => '<div>· ' + esc(t) + '</div>').join("") + '</div><div class="note-card"><b>家庭 / 团队提示</b>' + (s.family || []).map(t => '<div>· ' + esc(t) + '</div>').join("") + '</div>' +
+  '<h2 class="serif" id="sec-gallery" style="font-size:20px;margin-top:20px">图片</h2>' + ((s.gallery && s.gallery.length) ? '<div class="spot-grid">' + s.gallery.map(g => '<button data-lb="' + g + '" data-cap="' + esc(s.name) + '">' + ph(s.name) + '</button>').join("") + '</div>' : '<div class="note-card">图集占位：按 data-model 放入 2—4 张 assets 实拍图，支持 lightbox 放大。</div>') +
+  '<h2 class="serif" id="sec-near" style="font-size:20px;margin-top:20px">周边顺路</h2><div class="spot-grid">' + (s.nearby || []).map(id2 => DB.spots.find(x => x.id === id2)).filter(Boolean).map(spotCard).join("") + '</div>' +
+  '<div class="note-card"><b>可颂找机位</b><p>' + esc(s.kesong.tip) + '</p><button class="btn sm terra" data-copy="' + esc(s.kesong.q) + '">复制搜索词：' + esc(s.kesong.q) + '</button><a class="btn sm ghost" href="#/kesong">可颂怎么用 →</a><p style="font-size:12px;margin-top:6px">' + esc(s.kesong.note || "") + '</p></div>' +
+  '<div class="note-card"><b>哪些天会来</b>' + (s.days || []).map(n => '<a class="chip terra" href="#/day/' + n + '">D' + n + ' 行程</a>').join("") + '</div>' + footer() + '</div></div>'; }
+function viewArea(id){ const a = DB.areas[id]; if (!a) return viewSpots(); const list = DB.spots.filter(s => s.area === id); return '<div class="page"><div class="wrap"><a class="backline" href="#/spots">← 景点全库</a>' + phead("AREA", a.name, a.tagline) +
+  '<div class="note-card"><b>为什么来</b>' + (a.intro || []).map(p => '<p>' + esc(p) + '</p>').join("") + '</div><div class="note-card"><b>怎么玩</b>' + esc(a.play) + '</div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:18px">片区景点</h2><div class="spot-grid">' + list.map(spotCard).join("") + '</div>' +
+  '<div class="note-card"><b>吃什么</b>' + (a.food || []).map(esc).join(" · ") + '</div><div class="note-card"><b>住哪里</b>' + esc(a.stay) + '</div><div class="note-card"><b>交通</b>' + esc(a.drive) + '</div>' +
+  '<div style="margin-top:10px">' + (a.days || []).map(n => '<a class="chip terra" href="#/day/' + n + '">D' + n + ' 行程</a>').join("") + '</div>' + footer() + '</div></div>'; }
+/* 地图：轻量 SVG + 自定义选择面板（手机底部抽屉 / 桌面下拉） */
+let MAP_STATE = { day: 0, cat: "all" };
+const MAP_CAT = { spot:["景点","#B1462A"], stay:["住宿","#2D5F7C"], food:["餐饮","#2C5C49"], fuel:["加油","#C2841F"], rest:["休息","#7E4A2E"] };
+function mapPoints(){ return MAP_POINTS.filter(p => (MAP_STATE.day === 0 || (p.days || []).indexOf(MAP_STATE.day) >= 0) && (MAP_STATE.cat === "all" || p.cat === MAP_STATE.cat)); }
+function proj(points, w, h){ const pad = 26; const lons = points.map(p => p.coord[0]), lats = points.map(p => p.coord[1]); let minLon = Math.min.apply(null,lons), maxLon = Math.max.apply(null,lons), minLat = Math.min.apply(null,lats), maxLat = Math.max.apply(null,lats); if (maxLon - minLon < .01) { minLon -= .01; maxLon += .01; } if (maxLat - minLat < .01) { minLat -= .01; maxLat += .01; }
+  return { x: lon => pad + (lon - minLon) / (maxLon - minLon) * (w - 2 * pad), y: lat => pad + (maxLat - lat) / (maxLat - minLat) * (h - 2 * pad) }; }
+function mapPositions(){ const pts = mapPoints().length ? mapPoints() : MAP_POINTS; const pr = proj(pts, 400, 260); return MAP_POINTS.map(p => ({ p, x: pr.x(p.coord[0]), y: pr.y(p.coord[1]) })); }
+function mapSvg(){ const pos = mapPositions(); const visIds = mapPoints().map(p => p.id); const lines = []; const byDay = MAP_STATE.day === 0 ? [] : (DB.nav.find(x => x.day === MAP_STATE.day) || {}).legs || [];
+  const dots = pos.map(o => { const on = visIds.indexOf(o.p.id) >= 0; const c = (MAP_CAT[o.p.cat] || ["","#333"])[1]; return '<g data-mp="' + o.p.id + '" style="cursor:pointer;opacity:' + (on ? 1 : .15) + '"><circle cx="' + o.x.toFixed(1) + '" cy="' + o.y.toFixed(1) + '" r="' + (on ? 7 : 4) + '" fill="' + c + '" stroke="#fff" stroke-width="2"/><text x="' + (o.x + 9).toFixed(1) + '" y="' + (o.y + 4).toFixed(1) + '" font-size="9" fill="#3a2f26">' + esc(o.p.name) + '</text></g>'; }).join("");
+  if (byDay.length) { const seq = visIds.map(id => pos.find(o => o.p.id === id)).filter(Boolean); for (let i = 0; i < seq.length - 1; i++) lines.push('<line x1="' + seq[i].x.toFixed(1) + '" y1="' + seq[i].y.toFixed(1) + '" x2="' + seq[i+1].x.toFixed(1) + '" y2="' + seq[i+1].y.toFixed(1) + '" stroke="#B1462A" stroke-width="1.6" stroke-dasharray="5 5" opacity=".65"/>'); }
+  return '<svg class="route-svg" id="routesvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet"><rect width="400" height="260" fill="transparent"/>' + lines.join("") + dots + '</svg>'; }
+function mapPanelHtml(){ const opts = '<button class="mp-opt ' + (MAP_STATE.day === 0 ? "on" : "") + '" data-mp-val="0">全部日程</button>' + DB.days.map(d => '<button class="mp-opt ' + (MAP_STATE.day === d.n ? "on" : "") + '" data-mp-val="' + d.n + '">D' + d.n + ' · ' + esc(d.date) + '</button>').join(""); return '<div class="mp-mask" id="mpmask"></div><div class="mp-panel" id="mppanel"><div class="mp-h"><span>按天看</span><button class="mp-close" data-mp-close="1">✕</button></div>' + opts + '</div>'; }
+function mapInfoHtml(){ const pts = mapPoints(); return '<div class="card" style="padding:14px 15px"><div class="eyebrow">点位速查（' + pts.length + '）</div>' + pts.map(p => '<div class="navleg"><div class="from">' + esc((MAP_CAT[p.cat] || ["",""])[0]) + ' · ' + esc(p.sub) + '</div><b>' + esc(p.name) + '</b><p>' + esc(p.desc) + '</p><a class="chip terra" href="' + esc(p.link) + '">查看详情 →</a><button class="chip lake" data-copy="' + esc(p.nav) + '">复制导航词</button><a class="chip" href="https://uri.amap.com/search?keyword=' + encodeURIComponent(p.nav) + '" target="_blank" rel="noopener">高德打开</a></div>').join("") + '</div>'; }
+function viewMap(){ const cur = MAP_STATE.day === 0 ? "全部日程" : "D" + MAP_STATE.day + " · " + (DB.days.find(d => d.n === MAP_STATE.day) || {}).date; return '<div class="page"><div class="wrap"><a class="backline" href="#/home">← 首页</a>' + phead("ROUTE", "地图与路线", "按天查看当天点位与路线，选择某天自动聚焦；下方保留离线路线示意与分段里程。") +
+  '<div class="card"><div class="map-tools"><button class="map-daysel" id="mapdaysel"><span class="map-daysel-text">' + esc(cur) + '</span></button><button class="chip ' + (MAP_STATE.cat === "all" ? "terra" : "") + '" data-mpcat="all">全部</button>' + Object.keys(MAP_CAT).map(k => '<button class="chip ' + (MAP_STATE.cat === k ? "terra" : "") + '" data-mpcat="' + k + '">' + MAP_CAT[k][0] + '</button>').join("") + '</div>' +
+  mapSvg() + '<div class="map-legend">' + Object.keys(MAP_CAT).map(k => '<span><i class="map-dot" style="background:' + MAP_CAT[k][1] + '"></i>' + MAP_CAT[k][0] + '</span>').join("") + '<span>当前显示 ' + mapPoints().length + ' 个点位</span></div></div>' + mapPanelHtml() +
+  '<div style="margin-top:12px">' + mapInfoHtml() + '</div>' +
+  '<div class="note-card"><b>地图说明</b>当前为轻量 SVG 路线图（真实经纬度、上北下南）；生产环境按 references/amap-setup.md 选择高德 JS API 或保留本轻量方案。点位卡片可复制地名并跳转高德 URI。</div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:20px">分段里程</h2>' + DB.segs.map((sg, i) => '<div class="card" style="padding:13px 15px;margin-bottom:9px"><b>' + (i + 1) + '. ' + esc(sg.a) + ' → ' + esc(sg.b) + '</b><div style="margin-top:5px"><span class="chip terra">' + sg.km + ' km</span><span class="chip">' + esc(sg.time) + '</span><span class="chip amber">' + esc(sg.fee || "—") + '</span></div><p style="font-size:13px;color:var(--ink-2);margin-top:5px">' + esc(sg.road) + ' · ' + esc(sg.note) + '</p></div>').join("") + footer() + '</div></div>'; }
+function wireMap(){ const open = () => { const m = document.getElementById("mpmask"), p = document.getElementById("mppanel"); if (m) m.classList.add("on"); if (p) p.classList.add("on"); document.body.style.overflow = "hidden"; window.__mapPickerOpen = "day"; };
+  const close = () => { const m = document.getElementById("mpmask"), p = document.getElementById("mppanel"); if (m) m.classList.remove("on"); if (p) p.classList.remove("on"); document.body.style.overflow = ""; window.__mapPickerOpen = ""; };
+  const trig = document.getElementById("mapdaysel"); if (trig) trig.onclick = open; const mask = document.getElementById("mpmask"); if (mask) mask.onclick = close;
+  document.querySelectorAll("[data-mp-close]").forEach(b => b.onclick = close);
+  document.querySelectorAll("[data-mp-val]").forEach(b => b.onclick = () => { MAP_STATE.day = parseInt(b.dataset.mpVal, 10) || 0; close(); route(true); });
+  document.querySelectorAll("[data-mpcat]").forEach(b => b.onclick = () => { MAP_STATE.cat = b.dataset.mpcat; route(true); });
+  document.querySelectorAll("[data-mp]").forEach(g => g.onclick = () => { const p = MAP_POINTS.find(x => x.id === g.dataset.mp); if (p) toast(p.name + "：" + p.desc); });
+  window.__closeMapPicker = close; }
+function viewNav(){ return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("NAVIGATION", "每段导航目的地", "把每一段目的地写到可搜索的停车场/游客中心/车站，复制搜索词或直接打开高德。") +
+  '<div class="note-card"><b>出发前 3 件事</b>1. 把目的地收藏到地图 App；2. 下载离线地图；3. 两车/同行人确认同一目的地与集合点。</div><div class="note-card"><b>搜不到怎么办</b>把目的地缩小到「片区 + 游客中心 / 停车场 / 观景台」，到镇上再问民宿老板。</div>' +
+  '<div class="note-card"><b>加油 / 补给点</b>' + DB.stations.map(s => '<div><span class="chip lake">' + esc(s.k) + '</span><b style="display:inline">' + esc(s.n) + '</b> ' + esc(s.tip) + '</div>').join("") + '</div>' +
+  DB.days.map(d => '<h2 class="serif" style="font-size:20px;margin-top:20px">D' + d.n + ' · ' + esc(d.date) + ' ' + esc(d.wd) + '</h2>' + navDayHtml(d.n)).join("") + footer() + '</div></div>'; }
+function viewWeather(){ const days = DB.days; return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("WEATHER", "天气趋势 & 穿衣指数", "Open-Meteo 预报（默认自动拉取 16 天）与气候参考兜底；穿多件、能脱能加。") +
+  '<div class="note-card" id="wxstatus"><b>天气数据</b>正在尝试获取 Open-Meteo 16 天预报；失败或超出 16 天时使用下方气候参考值。</div>' +
+  '<div class="card" style="padding:14px 15px"><div class="eyebrow">各片区温度范围（℃）</div><div class="wx-bar">' + WX_PLACES.map(p => '<div class="wx-col"><small>' + p.max + '°</small><i style="height:' + Math.max(20, (p.max - p.min) * 4 + 24) + 'px"></i><small>' + p.min + '°</small><b style="font-size:11px">' + esc(p.name) + '</b></div>').join("") + '</div></div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:18px">逐日天气与穿衣</h2>' + days.map(d => { const area = WX_PLACES.find(p => p.id === WX_DAY_AREA[d.n]) || WX_PLACES[0]; return '<div class="card" style="padding:13px 15px;margin-top:9px"><b>D' + d.n + ' · ' + esc(d.date) + ' · ' + esc(area.name) + '</b><p style="font-size:13px;color:var(--ink-2);margin-top:4px">参考 ' + area.min + '—' + area.max + '℃ · ' + esc(area.tip) + '</p><span class="chip amber">穿衣指数 ' + (area.min <= 2 ? 4 : 2) + ' 级</span><span class="chip tea">逐日：' + esc(d.weather || "看预报") + '</span></div>'; }).join("") +
+  '<div class="note-card"><b>洋葱式穿衣法</b>排汗层（速干）+ 保暖层（抓绒/薄羽绒）+ 防风层（冲锋衣）；清晨看日出加帽子手套，中午可脱到单层。</div><div class="note-card"><b>穿衣指数说明</b>1 级温和—5 级严寒；按体感温度与风/降水调整，老人小孩多一层。</div>' + footer() + '</div></div>'; }
+function viewStay(){ return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("STAY", "住宿", "按行程分段推荐住宿区域、价格区间与订房提醒。") + '<div class="stay-grid">' + DB.stays.map(s => '<div class="card" style="padding:15px"><b class="serif" style="font-size:17px">' + esc(s.city) + '</b><div style="margin-top:5px"><span class="chip terra">' + esc(s.day) + '</span><span class="chip">' + s.nights + ' 晚</span><span class="chip amber">' + esc(s.price) + '</span></div><p style="font-size:13.5px;color:var(--ink-2);margin-top:6px">' + esc(s.area) + '</p><p style="font-size:13px;margin-top:4px">合计约：' + esc(s.total) + '</p><div class="note-card" style="margin:8px 0 0"><b>订房提示</b>' + esc(s.tip) + '</div></div>').join("") + '</div>' +
+  '<div class="note-card"><b>订房 3 个要点</b>1. 看日出/日落的住宿优先选离观景台近的；2. 问清热水、供暖/电热毯与停车；3. 可免费取消的优先，出发前再确认。</div>' + footer() + '</div></div>'; }
+let BUDGET_MODE = localStorage.getItem("yn2027_budgetMode") || "all";
+function budgetData(){ const base = [{ k: TRIP.transport.mode === "self_drive" ? "租车（900 元/辆 × " + TRIP.cars + " 辆）" : "往返机票（约 1000 元/人）", min: TRIP.transport.mode === "self_drive" ? 900 * TRIP.cars : 1000 * TRIP.people, max: TRIP.transport.mode === "self_drive" ? 900 * TRIP.cars : 1500 * TRIP.people, note: "已确认/参考固定费用" }, { k: TRIP.transport.mode === "self_drive" ? "油费 + 过路费 + 停车" : "高铁/大巴/打车/包车", min: 1200, max: 2200, note: "按实际路线浮动" }, { k: "住宿", min: 1600, max: 2800, note: "按间 × 晚估算" }, { k: "门票", min: 400, max: 800, note: "按人头，以公告为准" }, { k: "餐饮", min: 1200, max: 2000, note: "团队 AA" }];
+  const scale = BUDGET_MODE === "couple" ? 0.25 : 1; const rows = base.map(x => ({ k: x.k, min: Math.round(x.min * (x.k.indexOf("租车") >= 0 || x.k.indexOf("油费") >= 0 ? (BUDGET_MODE === "couple" && TRIP.transport.mode === "self_drive" ? 0.5 : 1) : scale)), max: Math.round(x.max * (x.k.indexOf("租车") >= 0 || x.k.indexOf("油费") >= 0 ? (BUDGET_MODE === "couple" && TRIP.transport.mode === "self_drive" ? 0.5 : 1) : scale)), note: x.note })); return rows; }
+function budgetBody(){ const rows = budgetData(); const min = rows.reduce((s, x) => s + x.min, 0), max = rows.reduce((s, x) => s + x.max, 0); const ppl = BUDGET_MODE === "couple" ? 2 : TRIP.people; return rows.map(x => '<div class="brow"><span>' + esc(x.k) + '<br><small style="color:var(--ink-3)">' + esc(x.note) + '</small></span><b>¥' + x.min + '—' + x.max + '</b></div>').join("") + '<div class="brow" style="font-size:16px"><b>合计</b><b>¥' + min + '—' + max + '</b></div><div class="brow"><span>人均（' + ppl + ' 人）</span><b>¥' + Math.round(min / ppl) + '—' + Math.round(max / ppl) + '</b></div>'; }
+function viewBudget(){ return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("BUDGET", "费用预算", "分项给区间，合计与人均自动计算；已确认的租车/机票固定费用单独说明。") +
+  '<div class="budget-switch"><button class="' + (BUDGET_MODE === "all" ? "on" : "") + '" data-m="all">' + (TRIP.transport.mode === "self_drive" ? "8 人 2 车" : TRIP.people + " 人全员") + '</button><button class="' + (BUDGET_MODE === "couple" ? "on" : "") + '" data-m="couple">' + (TRIP.transport.mode === "self_drive" ? "2 人 1 车参考" : "2 人参考") + '</button></div>' +
+  '<div class="card" style="padding:6px 15px 12px" id="budgetbody">' + budgetBody() + '</div>' +
+  '<div class="note-card"><b>怎么更省</b>1. 门票提前查官方优惠/免票政策；2. 住宿连住谈价、选可取消；3. 吃饭避开景区正门，去镇上本地馆子。</div>' + footer() + '</div></div>'; }
+function checked(){ try { return JSON.parse(localStorage.getItem("yn2027_check") || "{}"); } catch (e) { return {}; } }
+function viewChecklist(){ const ck = checked(); const flat = []; CHECK.forEach((g, gi) => g.items.forEach((it, ii) => flat.push(gi + "-" + ii))); const done = flat.filter(k => ck[k]).length;
+  return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("CHECKLIST", "行前清单", "勾选状态保存在本机浏览器，出发前逐项确认。") +
+  '<div class="card" style="padding:14px 15px"><div style="display:flex;justify-content:space-between;align-items:center"><b>已完成 <span id="ckcount">' + done + '/' + flat.length + '</span></b><button class="btn sm ghost" id="ckreset">重置</button></div><div class="ck-bar"><i id="ckbar" style="width:' + Math.round(done / flat.length * 100) + '%"></i></div></div>' +
+  CHECK.map((g, gi) => '<h2 class="serif" style="font-size:19px;margin-top:18px">' + esc(g.ic + " " + g.g) + '</h2><div class="card" style="padding:4px 14px">' + g.items.map((it, ii) => { const k = gi + "-" + ii; return '<label class="ck-item"><input type="checkbox" data-ck="' + k + '" ' + (ck[k] ? "checked" : "") + '><span><b>' + esc(it[0]) + '</b><small>' + esc(it[1]) + '</small></span></label>'; }).join("") + '</div>').join("") + footer() + '</div></div>'; }
+function wireChecklist(){ const ck = checked(); document.querySelectorAll("[data-ck]").forEach(cb => cb.onchange = () => { ck[cb.dataset.ck] = cb.checked; localStorage.setItem("yn2027_check", JSON.stringify(ck)); const all = document.querySelectorAll("[data-ck]"); const done = Array.from(all).filter(x => x.checked).length; const c1 = document.getElementById("ckcount"), c2 = document.getElementById("ckbar"); if (c1) c1.textContent = done + "/" + all.length; if (c2) c2.style.width = Math.round(done / all.length * 100) + "%"; });
+  const r = document.getElementById("ckreset"); if (r) r.onclick = () => { localStorage.removeItem("yn2027_check"); document.querySelectorAll("[data-ck]").forEach(cb => cb.checked = false); const c1 = document.getElementById("ckcount"), c2 = document.getElementById("ckbar"); if (c1) c1.textContent = "0/" + document.querySelectorAll("[data-ck]").length; if (c2) c2.style.width = "0%"; toast("已重置清单"); }; }
+function viewPhoto(){ return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("PHOTO PLAN", "出片时间表", "按天列出日出、晚霞、蓝调与星空时间，提前到机位。") +
+  '<div class="card" style="padding:13px 15px;display:flex;gap:8px;flex-wrap:wrap"><span class="chip amber">日出约 07:50</span><span class="chip">蓝调 07:10—07:40</span><span class="chip amber">黄金时刻 17:40—18:30</span><span class="chip lake">日落约 18:35</span></div>' +
+  '<div class="tool-grid"><a class="tool" href="#/skills"><span class="ic">📚</span><div><b>摄影技巧手册</b><span>日出/晚霞/银河/星轨</span></div></a><a class="tool" href="#/poses"><span class="ic">🧍</span><div><b>拍照姿势参考</b><span>真实实拍，可放大</span></div></a></div>' +
+  PHOTO.map(p => { const d = DB.days.find(x => x.n === p.day) || {}; return '<div class="card" style="padding:15px;margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b class="serif" style="font-size:17px">D' + p.day + ' · ' + esc(p.date) + ' · ' + esc(p.area) + '</b><a class="chip terra" href="#/day/' + p.day + '">当天行程 →</a></div>' + p.items.map(it => '<div class="note-card"><b>' + esc(it.t + " · " + it.place) + '</b><p><b>拍什么：</b>' + esc(it.what) + '</p><p><b>技巧：</b>' + esc(it.tip) + '</p>' + (it.spot ? '<a class="chip terra" href="#/spot/' + it.spot + '">查看景点 →</a>' : '') + '</div>').join("") + '</div>'; }).join("") + footer() + '</div></div>'; }
+function viewSkills(){ return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("PHOTO SKILLS", "摄影技巧手册", "每个主题按“什么时候拍、带什么、怎么拍、用什么参数、别踩什么坑”组织。") +
+  '<div class="hscroll">' + SKILLS.map(s => '<button class="tool" data-skill="' + s.id + '"><span class="ic">📷</span><div><b>' + esc(s.name) + ' ' + esc(s.en) + '</b><span>' + esc(s.tag) + '</span></div></button>').join("") + '</div>' +
+  SKILLS.map(s => '<div class="card" style="padding:16px;margin-top:12px" id="sk-' + s.id + '"><div class="eyebrow">' + esc(s.en) + '</div><h2 class="serif" style="font-size:22px">' + esc(s.name) + '</h2><p style="font-size:14px;color:var(--ink-2);margin-top:4px">' + esc(s.tag) + '</p>' +
+    '<div style="margin-top:8px">' + s.spots.map(id => { const sp = DB.spots.find(x => x.id === id); return sp ? '<a class="chip terra" href="#/spot/' + sp.id + '">' + esc(sp.name) + '</a>' : ''; }).join("") + '</div>' +
+    '<h3 class="serif" style="font-size:16px;margin-top:12px">什么时候拍</h3><p style="font-size:14px;color:var(--ink-2)">' + esc(s.when) + '</p>' +
+    '<h3 class="serif" style="font-size:16px;margin-top:12px">带什么</h3><div>' + s.gear.map(g => '<span class="chip">' + esc(g) + '</span>').join("") + '</div>' +
+    '<h3 class="serif" style="font-size:16px;margin-top:12px">步骤</h3><ol style="font-size:14px;color:var(--ink-2)">' + s.steps.map(x => '<li>' + esc(x) + '</li>').join("") + '</ol>' +
+    '<div class="note-card"><b>参考参数</b>' + esc(s.params) + '</div><div class="note-card"><b>最容易踩的坑</b>' + esc(s.mistake) + '</div></div>').join("") + footer() + '</div></div>'; }
+function viewPoses(){ const total = POSES.reduce((n, g) => n + g.items.length, 0); return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("POSES", "拍照姿势参考", "共 " + total + " 个真实摄影分享姿势（非 AI 图），按单人/双人/三人/多人家长团分组，点图片放大看细节。") +
+  '<div style="margin-top:8px">' + POSES.map(g => '<button class="chip terra" data-posejump="pose-' + g.id + '">' + esc(g.name) + '（' + g.items.length + '）</button>').join("") + '</div>' +
+  POSES.map(g => '<h2 class="serif" id="pose-' + g.id + '" style="font-size:20px;margin-top:20px">' + esc(g.name) + ' <small style="font-size:12px;color:var(--ink-3);font-weight:400">' + esc(g.sub) + '</small></h2><div class="pose-grid">' + g.items.map(it => '<div class="pose-card"><button class="pose-im" data-lb-pose="' + it.id + '" style="background-image:linear-gradient(135deg,#d5c6ad,#b1462a55)" aria-label="' + esc(it.t) + '"></button><div class="tx"><b>' + esc(it.id.toUpperCase() + " · " + it.t) + '</b><p>' + esc(it.how) + '</p><p>适合：' + esc(it.use) + '</p><p style="color:var(--ink-3)">' + esc(it.src) + '</p></div></div>').join("") + '</div>').join("") +
+  '<h2 class="serif" style="font-size:20px;margin-top:20px">多人 / 家长团合影口诀</h2><div class="note-card">' + POSE_TIPS.map((t, i) => '<div>' + (i + 1) + '. ' + esc(t) + '</div>').join("") + '</div>' +
+  '<div class="note-card"><b>图片来源与使用说明</b>姿势均为公开真实摄影分享，仅作个人行程参考，版权归原作者；如不希望被引用请联系删除。正式站点请换成 assets/pose_sheet_N.jpg 雪碧图并填写真实来源。</div>' + footer() + '</div></div>'; }
+function viewKesong(){ return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("KESONG", "可颂找机位", "每个景点给一个可颂搜索词，复制后到可颂「机位」粘贴搜索。") +
+  '<div class="note-card"><b>怎么用</b><ol style="margin:6px 0 0 18px;padding:0"><li>应用商店搜索「可颂」下载，或打开官网 kesong.co；</li><li>打开 App，点底部「机位」Tab；</li><li>粘贴搜索词，查看实拍机位照片、角度与地图位置；</li><li>导航到机位，现场对照拍摄。</li></ol><a class="btn sm terra" href="https://www.kesong.co/" target="_blank" rel="noopener">打开可颂官网</a></div>' +
+  '<div class="note-card"><b>说明</b>可颂没有公开的网页版机位页，也没有可一键直达某机位的公开深链，所以本页用「搜索词 + 复制」。</div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:16px">全部景点搜索词</h2>' + DB.spots.map(s => '<div class="navleg" style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><b>' + esc(s.name) + '</b><p>搜索词：' + esc(s.kesong.q) + '</p></div><button class="btn sm terra" data-copy="' + esc(s.kesong.q) + '">复制</button></div>').join("") + footer() + '</div></div>'; }
+function viewTopics(){ return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("TIPS", "出行锦囊", "出发前值得看的几篇短指南。") + DB.topics.map(t => '<a class="navleg" style="display:block" href="#/topic/' + t.id + '"><span class="chip amber">' + esc(t.no) + '</span><b>' + esc(t.title) + ' →</b><p>' + esc(t.sub) + '</p></a>').join("") + footer() + '</div></div>'; }
+function viewTopic(id){ const t = DB.topics.find(x => x.id === id); if (!t) return viewTopics(); return '<div class="page"><div class="wrap"><a class="backline" href="#/topics">← 出行锦囊</a>' + phead("TIP " + t.no, t.title, t.sub) + '<div class="card" style="padding:18px 16px"><div class="article">' + (ARTICLES[id] || "<p>正文待补充。</p>") + '</div></div>' + footer() + '</div></div>'; }
+function viewFood(){ return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("FOOD", "美食 · 这一路吃什么", "当地必吃、去哪里吃、口味与点菜提示。") + '<div class="spot-grid">' + DB.foods.map(f => '<div class="card"><div class="tx" style="padding:13px"><b class="serif" style="font-size:17px">' + esc(f.name) + '</b><div class="chip terra" style="margin-top:5px">' + esc(f.where) + '</div><p style="font-size:13px;color:var(--ink-2);margin-top:5px">' + esc(f.desc) + '</p></div></div>').join("") + '</div>' +
+  '<div class="note-card"><b>' + TRIP.people + ' 人吃饭小贴士</b>提前电话订圆桌；老人小孩单独点不辣菜；景区正门餐厅贵，往镇里走 5 分钟更实惠。</div>' + footer() + '</div></div>'; }
+function viewTeam(){ const isDrive = TRIP.transport.mode === "self_drive"; return '<div class="page"><div class="wrap"><a class="backline" href="#/more">← 更多</a>' + phead("TEAM", "团队分工", "角色、集合约定、费用分摊与照顾老人，让 " + TRIP.people + " 个人各有分工。") +
+  '<div class="team-grid">' + [
+    [isDrive ? "🚗 车辆与司机" : "🚄 交通与座位", isDrive ? "2 辆车，每车至少 2 名司机轮换；头车领航、尾车压阵。" : "统一购票/值机，行李集中看管；每段交通留 30 分钟余量。"],
+    ["🎯 四个角色", "领队（路线与决策）、司机/交通联络（车况或票务）、财务（记账分摊）、摄影（出片与合影）。"],
+    ["🕘 每天约定", "晚上确认次日出发时间、集合点、天气与门票预约；早上提前 10 分钟上车/出门。"],
+    ["💰 费用与分摊", "公共费用先用共同账户/一人垫付，晚上记账；截图发群里，回程一次结清。"],
+    ["👴 照顾老人小孩", "慢走不催、多安排休息；高海拔不剧烈运动；饭点准时；随身带常用药。"],
+    ["🎒 行李与装备", "后备箱/行李额提前分配；摄影器材与药品随身；车/包留垃圾袋。"]
+  ].map(c => '<div class="card" style="padding:14px"><b class="serif" style="font-size:16px">' + esc(c[0]) + '</b><p style="font-size:13px;color:var(--ink-2);margin-top:5px">' + esc(c[1]) + '</p></div>').join("") + '</div>' +
+  '<h2 class="serif" style="font-size:20px;margin-top:20px">团队小规矩（8 条）</h2><div class="note-card">' + ["守时：约定时间提前 5 分钟到集合点","安全第一：不舒服、路况不好马上说","不单独行动：至少两人同行","尊重当地：进村/拍人先征得同意","AA 透明：公共支出当天记账","垃圾带走：山野无痕","不赶路：宁可少一个点，不赶夜路","互相照应：老人和小孩有人负责"].map((t, i) => '<div>' + (i + 1) + '. ' + esc(t) + '</div>').join("") + '</div>' + footer() + '</div></div>'; }
+function viewMore(){ const links = [["#/photo","📷","出片时间表","日出/晚霞/星空"],["#/skills","📚","摄影技巧手册","日出晚霞银河星轨"],["#/poses","🧍","拍照姿势参考","真实实拍可放大"],["#/kesong","📱","可颂找机位","搜索词复制"],["#/budget","💰","费用预算","分项与人均"],["#/checklist","✅","行前清单","勾选本地保存"],["#/stay","🏨","住宿","分段推荐"],["#/team","👥","团队分工","角色与规矩"],["#/food","🍲","这一路吃什么","必吃与贴士"],["#/topics","📖","出行锦囊","预约/穿衣/海拔"],["#/spots","◈","景点全库","搜索与收藏"],["#/map","🗺","实景地图与路线","按天聚焦"],["#/weather","🌤","天气趋势 & 穿衣指数","温度趋势与穿衣"],["#/nav","🧭","每段导航目的地","精准地址复制"]];
+  return '<div class="page"><div class="wrap">' + phead("MORE", "更多", "摄影四件套、预算清单、住宿团队、天气与交通都在这里。") + '<div class="tool-grid">' + links.map(l => '<a class="tool" href="' + l[0] + '"><span class="ic">' + l[1] + '</span><div><b>' + l[2] + '</b><span>' + l[3] + '</span></div></a>').join("") + '</div>' +
+  '<div class="note-card"><b>关于这份路书</b>由旅行计划生成，价格/开放时间以当日公告为准。</div><div class="note-card"><b>图片来源</b>公开网络仅作旅行参考，版权归原作者，侵权联系删除。</div><div class="note-card"><b>离线与保存</b>整站为静态文件，可离线打开；收藏/清单/预算存 localStorage。上传静态托管保持根目录含 index.html 与 assets/，文件 ≤99、≤50 MiB。</div>' + footer() + '</div></div>'; }
+function view404(){ return '<div class="page"><div class="wrap">' + phead("404", "页面走丢了", "这个链接没有对应页面。") + '<a class="btn terra" href="#/home">回到首页</a></div></div>'; }
+/* 路由表：21 条路由全覆盖 */
+const ROUTES = { home:viewHome, days:viewDays, day:(a)=>viewDay(parseInt(a,10)||1), spots:viewSpots, spot:viewSpot, area:viewArea, map:viewMap, nav:viewNav, weather:viewWeather, stay:viewStay, budget:viewBudget, checklist:viewChecklist, photo:viewPhoto, skills:viewSkills, poses:viewPoses, kesong:viewKesong, topics:viewTopics, topic:viewTopic, food:viewFood, team:viewTeam, more:viewMore };
 let current = "home";
-function route(){
-  setChrome();
-  const r = parseHash(); let html = "";
-  if (r.name === "days") { html = viewDays(); current = "days"; }
-  else if (r.name === "day") { html = viewDay(parseInt(r.arg,10)||1); current = "days"; }
-  else if (r.name === "spots") { html = viewSpots(); current = "spots"; }
-  else if (r.name === "spot") { html = viewSpot(r.arg); current = "spots"; }
-  else if (r.name === "map") { html = viewMap(); current = "map"; }
-  else if (r.name === "more") { html = viewMore(); current = "more"; }
-  else { html = viewHome(); current = "home"; }
-  document.getElementById("app").innerHTML = html; setActive(current); window.scrollTo(0,0);
+function parseHash(){ const h = location.hash.replace(/^#\/?/, ""); const seg = h.split("/"); return { name: seg[0] || "home", arg: seg[1] || "" }; }
+function route(keepScroll){ if (window.__closeMapPicker) { window.__closeMapPicker(); window.__closeMapPicker = null; } const r = parseHash(); const fn = ROUTES[r.name]; let html; if (fn) { html = fn(decodeURIComponent(r.arg)); current = (r.name === "day") ? "days" : (r.name === "spot" || r.name === "area") ? "spots" : (r.name === "topic") ? "topics" : r.name; } else { html = view404(); current = "home"; }
+  document.getElementById("app").innerHTML = html; setActive(current); setChrome(); if (!keepScroll) window.scrollTo(0,0);
+  if (r.name === "map") wireMap(); if (r.name === "checklist") wireChecklist(); bindDynamic(); }
+function bindDynamic(){
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.dataset.copy));
+  document.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => openLb(b.dataset.lb, b.dataset.cap || ""));
+  document.querySelectorAll("[data-lb-pose]").forEach(b => b.onclick = () => { const id = b.dataset.lbPose; let name = id, how = ""; POSES.forEach(g => g.items.forEach(it => { if (it.id === id) { name = it.t; how = it.how; } })); openPoseLb(b, name + " · " + how); });
+  document.querySelectorAll("[data-skill]").forEach(b => b.onclick = () => { const el = document.getElementById("sk-" + b.dataset.skill); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" }); });
+  document.querySelectorAll("[data-posejump]").forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.posejump); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" }); });
+  document.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.sec); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" }); });
+  const q = document.getElementById("spotq"); if (q) q.oninput = () => { SPOT_FILTER.q = q.value; const pos = q.selectionStart; route(true); const q2 = document.getElementById("spotq"); if (q2) { q2.focus(); q2.setSelectionRange(pos, pos); } };
+  document.querySelectorAll("[data-area]").forEach(b => b.onclick = () => { SPOT_FILTER.area = b.dataset.area; route(true); });
+  document.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => { SPOT_FILTER.fav = !SPOT_FILTER.fav; route(true); });
+  const favb = document.getElementById("favbtn"); if (favb) favb.onclick = () => { const id = favb.dataset.id, fs = favs(), i = fs.indexOf(id); if (i >= 0) fs.splice(i, 1); else fs.push(id); localStorage.setItem("yn2027_fav", JSON.stringify(fs)); toast(i >= 0 ? "已取消收藏" : "已收藏"); route(true); };
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { BUDGET_MODE = b.dataset.m; localStorage.setItem("yn2027_budgetMode", BUDGET_MODE); route(true); });
 }
-function openLb(src, cap){ const lb = document.getElementById("lb"); document.getElementById("lbimg").src = src; document.getElementById("lbtxt").textContent = cap || ""; lb.classList.add("on"); }
+function openLb(src, cap){ const lb = document.getElementById("lb"); document.getElementById("lbimg").style.display = "block"; document.getElementById("lbimg").src = src; document.getElementById("lbpose").style.display = "none"; document.getElementById("lbtxt").textContent = cap || ""; lb.classList.add("on"); }
+function openPoseLb(btn, cap){ const lb = document.getElementById("lb"); const imgEl = document.getElementById("lbimg"), pose = document.getElementById("lbpose"); imgEl.style.display = "none"; pose.style.display = "block"; pose.style.backgroundImage = btn.style.backgroundImage; pose.style.backgroundPosition = "center"; document.getElementById("lbtxt").textContent = cap || ""; lb.classList.add("on"); }
 document.getElementById("lb").addEventListener("click", () => document.getElementById("lb").classList.remove("on"));
-document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("lb").classList.remove("on"); });
-document.addEventListener("click", e => {
-  const c = e.target.closest("[data-copy]"); if (c) { const t = c.getAttribute("data-copy"); if (navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>{}); c.textContent = "已复制：" + t; }
-  const l = e.target.closest("[data-lb]"); if (l) openLb(l.getAttribute("data-lb"), l.getAttribute("data-cap"));
-});
-window.addEventListener("hashchange", route);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { document.getElementById("lb").classList.remove("on"); if (window.__closeMapPicker) window.__closeMapPicker(); } });
+window.addEventListener("hashchange", () => route());
 if (!location.hash) location.hash = "#/home"; else route();
-setChrome();
 </script>
 </body>
 </html>
